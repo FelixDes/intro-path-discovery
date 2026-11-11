@@ -1,0 +1,12 @@
+Notes:
+"Synthetic demo data. All people below are fictional."
+
+First Name,Last Name,URL,Email Address,Company,Position,Connected On
+Anna,Smirnova,https://www.linkedin.com/in/anna-smirnova-demo,,Globex,ML Engineer,14 Mar 2021
+Boris,Ivanov,https://www.linkedin.com/in/boris-ivanov-demo,,Initech,Backend Developer,02 Sep 2019
+Clara,Kim,https://www.linkedin.com/in/clara-kim-demo,,Umbrella Corp,Product Manager,21 Jan 2023
+Dmitry,Orlov,https://www.linkedin.com/in/dmitry-orlov-demo,,Hooli,Data Scientist,11 Jun 2020
+Elena,Petrova,https://www.linkedin.com/in/elena-petrova-demo,,ITMO University,Researcher,30 Nov 2018
+Farid,Aliev,https://www.linkedin.com/in/farid-aliev-demo,,Acme,Engineering Manager,05 Feb 2024
+Galina,Sokolova,https://www.linkedin.com/in/galina-sokolova-demo,,Stark Industries,Technical Recruiter,17 Aug 2022
+Hassan,Nur,https://www.linkedin.com/in/hassan-nur-demo,,Initech,QA Engineer,09 Apr 2020

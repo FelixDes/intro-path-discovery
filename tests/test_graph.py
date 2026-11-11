@@ -1,0 +1,60 @@
+from datetime import date
+
+import pytest
+
+from intropath.graph import scoring
+from intropath.graph.build import overlap_months
+from intropath.graph.paths import COMPANY_TARGET
+from intropath.models import Position, Signal, SignalType
+
+
+def signal(weight: float) -> Signal:
+    return Signal(type=SignalType.CONNECTION, weight=weight, evidence="", source="test")
+
+
+def test_combine_is_noisy_or():
+    assert scoring.combine([]) == 0.0
+    assert scoring.combine([signal(0.5), signal(0.5)]) == pytest.approx(0.75)
+
+
+def test_overlap_months():
+    as_of = date(2026, 1, 1)
+    a = Position(org="X", start=date(2020, 1, 1), end=date(2022, 1, 1))
+    b = Position(org="X", start=date(2021, 1, 1))
+    c = Position(org="X", start=date(2023, 1, 1))
+    undated = Position(org="X")
+
+    assert overlap_months(a, b, as_of) == 12
+    assert overlap_months(a, c, as_of) == 0
+    assert overlap_months(undated, Position(org="X"), as_of) is None  # both current
+    assert overlap_months(undated, a, as_of) == 0  # a ended, undated is current
+
+
+def test_company_paths_are_ranked_by_strength(sample_network):
+    paths = sample_network.paths_to_company("Acme", k=5)
+
+    strengths = [p.strength for p in paths]
+    assert strengths == sorted(strengths, reverse=True)
+    # A strong tie to Anna, who worked with Ivan, beats the weak direct contact at Acme.
+    assert paths[0].nodes == ["me", "anna-smirnova-demo", "ivan-petrov-demo", COMPANY_TARGET]
+    # The company is always the last hop, never an intermediate one.
+    assert all(COMPANY_TARGET not in p.nodes[:-1] for p in paths)
+
+
+def test_company_name_variants_match(sample_network):
+    # Dmitry's position is "Acme Inc.", the query is "acme".
+    firsts = {p.nodes[1] for p in sample_network.paths_to_company("acme", k=10)}
+    assert "dmitry-orlov-demo" in firsts
+
+
+def test_person_paths_respect_max_hops(sample_network):
+    paths = sample_network.paths_to_person("ivan-petrov-demo", k=10)
+
+    assert paths
+    assert all(len(p.hops) <= 3 for p in paths)
+    assert paths[0].hops[-1].signals[0].type == SignalType.SHARED_EMPLOYER
+
+
+def test_unknown_target_gives_no_paths(sample_network):
+    assert sample_network.paths_to_person("nobody") == []
+    assert sample_network.paths_to_company("No Such Company") == []

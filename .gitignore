@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+
+# Secrets
+.env
+
+# Real personal data never goes to the public repo: only data/sample is committed.
+data/*
+!data/sample/
+!data/README.md
+
+# Slidev
+slides/node_modules/
+slides/dist/
+slides/.slidev/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store

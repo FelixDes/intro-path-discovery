@@ -1,0 +1,39 @@
+[project]
+name = "intropath"
+version = "0.1.0"
+description = "Find warm-introduction paths to a person or company through your LinkedIn network"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "networkx>=3.7",
+    "openai>=3.49.0",
+    "pydantic>=2.14.3",
+    "pydantic-settings>=2.16.2",
+    "streamlit>=1.67.0",
+]
+
+[project.scripts]
+intropath = "intropath.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.10.2,<0.11.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.4",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]  # CSV fixtures keep their real line length
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

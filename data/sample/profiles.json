@@ -1,0 +1,46 @@
+[
+  {
+    "id": "me",
+    "name": "Demo User",
+    "positions": [
+      {"org": "Initech", "title": "Software Engineer", "start": "2018-07-01", "end": "2021-02-01"},
+      {"org": "Globex", "title": "Senior Software Engineer", "start": "2021-03-01", "end": null}
+    ],
+    "education": [{"school": "ITMO University", "degree": "BSc", "start_year": 2014, "end_year": 2018}]
+  },
+  {
+    "id": "anna-smirnova-demo",
+    "name": "Anna Smirnova",
+    "headline": "ML Engineer at Globex",
+    "positions": [
+      {"org": "Acme", "title": "Data Analyst", "start": "2017-09-01", "end": "2021-02-01"},
+      {"org": "Globex", "title": "ML Engineer", "start": "2021-03-01", "end": null}
+    ]
+  },
+  {
+    "id": "dmitry-orlov-demo",
+    "name": "Dmitry Orlov",
+    "positions": [
+      {"org": "Acme Inc.", "title": "Data Scientist", "start": "2019-01-01", "end": "2022-01-01"},
+      {"org": "Hooli", "title": "Data Scientist", "start": "2022-02-01", "end": null}
+    ]
+  },
+  {
+    "id": "elena-petrova-demo",
+    "name": "Elena Petrova",
+    "positions": [
+      {"org": "ITMO University", "title": "Researcher", "start": "2018-09-01", "end": null}
+    ],
+    "education": [{"school": "ITMO University", "degree": "PhD", "start_year": 2012, "end_year": 2018}]
+  },
+  {
+    "id": "ivan-petrov-demo",
+    "name": "Ivan Petrov",
+    "headline": "Head of ML at Acme",
+    "linkedin_url": "https://www.linkedin.com/in/ivan-petrov-demo",
+    "positions": [
+      {"org": "Acme", "title": "Head of ML", "start": "2018-04-01", "end": null}
+    ],
+    "education": [{"school": "ITMO University", "degree": "MSc", "start_year": 2012, "end_year": 2016}]
+  }
+]
