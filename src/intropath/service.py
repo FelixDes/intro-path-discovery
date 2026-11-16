@@ -34,13 +34,19 @@ def merge_people(base: Iterable[Person], enriched: Iterable[Person]) -> list[Per
         if old is None:
             merged[p.id] = p
             continue
+        
         merged[p.id] = old.model_copy(
             update={
                 "headline": p.headline or old.headline,
                 "positions": p.positions or old.positions,
                 "education": p.education or old.education,
+                "boards": p.boards or old.boards,
+                "publications": (
+                    p.publications or old.publications
+                ),
             }
         )
+
     return list(merged.values())
 
 

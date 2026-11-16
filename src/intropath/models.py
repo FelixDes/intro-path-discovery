@@ -29,13 +29,39 @@ class Education(BaseModel):
     end_year: int | None = None
 
 
+class BoardMembership(BaseModel):
+    """Membership of a board of directors."""
+
+    org: str
+    start: date | None = None
+    end: date | None = None  # None: current membership
+
+
+
+class Publication(BaseModel):
+    """Publication identified by DOI or OpenAlex ID."""
+
+    work_id: str
+    title: str
+    year: int | None = None
+    doi: str | None = None
+    source: str = "profile"
+
+
+
+
 class Person(BaseModel):
     id: str
     name: str
     linkedin_url: str | None = None
     headline: str | None = None
+
     positions: list[Position] = Field(default_factory=list)
     education: list[Education] = Field(default_factory=list)
+
+    boards: list[BoardMembership] = Field(default_factory=list)
+    publications: list[Publication] = Field(default_factory=list)
+
 
 
 class SignalType(StrEnum):

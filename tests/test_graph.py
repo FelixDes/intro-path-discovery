@@ -3,10 +3,9 @@ from datetime import date
 import pytest
 
 from intropath.graph import scoring
-from intropath.graph.build import overlap_months
+from intropath.graph.build import build_graph, overlap_months
 from intropath.graph.paths import COMPANY_TARGET
-from intropath.models import Position, Signal, SignalType
-
+from intropath.models import BoardMembership, Person, Position, Publication, Signal, SignalType
 
 def signal(weight: float) -> Signal:
     return Signal(type=SignalType.CONNECTION, weight=weight, evidence="", source="test")
@@ -58,3 +57,113 @@ def test_person_paths_respect_max_hops(sample_network):
 def test_unknown_target_gives_no_paths(sample_network):
     assert sample_network.paths_to_person("nobody") == []
     assert sample_network.paths_to_company("No Such Company") == []
+
+
+def test_board_requires_overlapping_dated_memberships():
+    people = [
+        Person(
+            id="a", name="A",
+            boards=[BoardMembership(
+                org="Example Inc.",
+                start=date(2020, 1, 1),
+                end=date(2022, 1, 1),
+            )],
+        ),
+        Person(
+            id="b", name="B",
+            boards=[BoardMembership(
+                org="Example",
+                start=date(2021, 1, 1),
+                end=date(2023, 1, 1),
+            )],
+        ),
+        Person(
+            id="c", name="C",
+            boards=[BoardMembership(
+                org="Example",
+                start=date(2023, 2, 1),
+            )],
+        ),
+        Person(
+            id="d", name="D",
+            boards=[BoardMembership(org="Example")],
+        ),
+    ]
+
+    graph = build_graph(
+        people, [], as_of=date(2026, 1, 1)
+    )
+
+    assert graph.has_edge("a", "b")
+
+    types = {
+        s.type for s in graph["a"]["b"]["signals"]
+    }
+    assert types == {SignalType.SHARED_BOARD}
+
+    assert not graph.has_edge("a", "c")
+    assert not graph.has_edge("a", "d")
+
+
+def test_coauthor_matches_publication_id_but_not_title():
+    title = "An Example Study"
+
+    people = [
+        Person(
+            id="a", name="A",
+            publications=[Publication(
+                work_id="10.5555/Test",
+                title=title,
+                year=2024,
+            )],
+        ),
+        Person(
+            id="b", name="B",
+            publications=[Publication(
+                work_id="https://doi.org/10.5555/test",
+                title=title,
+            )],
+        ),
+        Person(
+            id="c", name="C",
+            publications=[Publication(
+                work_id="10.5555/other",
+                title=title,
+            )],
+        ),
+    ]
+
+    graph = build_graph(
+        people, [], as_of=date(2026, 1, 1)
+    )
+
+    assert graph.has_edge("a", "b")
+    assert len(graph["a"]["b"]["signals"]) == 1
+    assert (
+        graph["a"]["b"]["signals"][0].type
+        == SignalType.COAUTHOR
+    )
+    assert not graph.has_edge("a", "c")
+
+
+def test_demo_new_signals_survive_profile_merge(
+    sample_network,
+):
+    graph = sample_network.graph
+
+    board_types = {
+        s.type
+        for s in graph[
+            "anna-smirnova-demo"
+        ]["elena-petrova-demo"]["signals"]
+    }
+
+    coauthor_types = {
+        s.type
+        for s in graph[
+            "dmitry-orlov-demo"
+        ]["elena-petrova-demo"]["signals"]
+    }
+
+    assert SignalType.SHARED_BOARD in board_types
+    assert SignalType.COAUTHOR in coauthor_types

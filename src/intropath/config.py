@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     llm_trace_file: Path | None = Path("data/logs/llm_calls.jsonl")
 
     log_level: str = "INFO"
+    openalex_api_key: str | None = None
 
     @property
     def llm_enabled(self) -> bool:

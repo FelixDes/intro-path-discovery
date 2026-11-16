@@ -12,7 +12,16 @@ from datetime import date
 import networkx as nx
 
 from intropath.graph import scoring
-from intropath.models import ME, Edge, Education, Person, Position, Signal
+
+from intropath.models import (
+    ME,
+    BoardMembership,
+    Edge,
+    Education,
+    Person,
+    Position,
+    Signal,
+)
 from intropath.resolve.orgs import normalize_org
 
 log = logging.getLogger(__name__)
@@ -29,17 +38,41 @@ def add_signal(graph: nx.Graph, edge: Edge) -> None:
     data["cost"] = -math.log(max(data["strength"], 1e-9))
 
 
-def build_graph(people: Iterable[Person], edges: Iterable[Edge], as_of: date) -> nx.Graph:
+
+def build_graph(
+    people: Iterable[Person],
+    edges: Iterable[Edge],
+    as_of: date,
+) -> nx.Graph:
     people = list(people)
     graph = nx.Graph()
+
     graph.add_node(ME, label="You")
+
     for p in people:
-        # The user's own profile may come in with id ME; it keeps the "You" label.
-        graph.add_node(p.id, label="You" if p.id == ME else p.name, person=p)
-    for edge in itertools.chain(edges, colleague_edges(people, as_of), classmate_edges(people)):
+        graph.add_node(
+            p.id,
+            label="You" if p.id == ME else p.name,
+            person=p,
+        )
+
+    for edge in itertools.chain(
+        edges,
+        colleague_edges(people, as_of),
+        classmate_edges(people),
+        board_edges(people, as_of),
+        coauthor_edges(people),
+    ):
         add_signal(graph, edge)
-    log.info("graph built: %d nodes, %d edges", graph.number_of_nodes(), graph.number_of_edges())
+
+    log.info(
+        "graph built: %d nodes, %d edges",
+        graph.number_of_nodes(),
+        graph.number_of_edges(),
+    )
+
     return graph
+
 
 
 def overlap_months(p: Position, q: Position, as_of: date) -> int | None:
@@ -85,3 +118,131 @@ def classmate_edges(people: list[Person]) -> Iterator[Edge]:
             years = min(ea.end_year, eb.end_year) - max(ea.start_year, eb.start_year)
             if a.id != b.id and years > 0:
                 yield Edge(a=a.id, b=b.id, signal=scoring.shared_school(ea.school, years))
+
+
+def board_edges(
+    people: list[Person],
+    as_of: date,
+) -> Iterator[Edge]:
+    """Link people with overlapping board memberships."""
+
+    by_org: dict[
+        str, list[tuple[Person, BoardMembership]]
+    ] = defaultdict(list)
+
+    for person in people:
+        for board in person.boards:
+            key = normalize_org(board.org)
+
+            # Do not infer overlap without start dates.
+            if key and board.start is not None:
+                by_org[key].append((person, board))
+
+    best: dict[tuple[str, str, str], Signal] = {}
+
+    for org_key, memberships in by_org.items():
+        for (a, ba), (b, bb) in itertools.combinations(
+            memberships, 2
+        ):
+            if a.id == b.id:
+                continue
+
+            start = max(ba.start, bb.start)
+            end = min(ba.end or as_of, bb.end or as_of)
+
+            if start > end:
+                continue
+
+            months = max(
+                1,
+                (end.year - start.year) * 12
+                + end.month - start.month,
+            )
+
+            candidate = scoring.shared_board(
+                ba.org, months
+            )
+
+            pair = (*sorted((a.id, b.id)), org_key)
+
+            if (
+                pair not in best
+                or candidate.weight > best[pair].weight
+            ):
+                best[pair] = candidate
+
+    for (a_id, b_id, _), signal in best.items():
+        yield Edge(
+            a=a_id,
+            b=b_id,
+            signal=signal,
+        )
+
+
+def publication_key(work_id: str) -> str:
+    """Normalize DOI and OpenAlex identifiers."""
+
+    key = work_id.strip().casefold().rstrip("/")
+
+    for prefix in (
+        "https://doi.org/",
+        "http://doi.org/",
+        "doi:",
+        "https://openalex.org/",
+    ):
+        if key.startswith(prefix):
+            return key.removeprefix(prefix)
+
+    return key
+
+
+def coauthor_edges(
+    people: list[Person],
+) -> Iterator[Edge]:
+    """Connect authors of the same publication."""
+
+    by_work = defaultdict(list)
+
+    for person in people:
+        for publication in person.publications:
+            key = publication_key(publication.doi or publication.work_id)
+
+            if key:
+                by_work[key].append(
+                    (person, publication)
+                )
+
+    unique: dict[
+        tuple[str, str, str], Signal
+    ] = {}
+
+    for work_key, authors in by_work.items():
+        for (a, pa), (b, pb) in itertools.combinations(
+            authors, 2
+        ):
+            if a.id == b.id:
+                continue
+
+            pair = (
+                *sorted((a.id, b.id)),
+                work_key,
+            )
+
+            if pair not in unique:
+                unique[pair] = scoring.coauthor(
+                    pa.title,
+                    pa.year or pb.year,
+                    source=(
+                        "openalex"
+                        if pa.source == pb.source == "openalex"
+                        else "profile"
+                        ),
+                )
+
+
+    for (a_id, b_id, _), signal in unique.items():
+        yield Edge(
+            a=a_id,
+            b=b_id,
+            signal=signal,
+        )

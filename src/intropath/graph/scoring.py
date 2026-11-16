@@ -63,6 +63,38 @@ def shared_school(school: str, overlap_years: int) -> Signal:
     )
 
 
+def shared_board(org: str, overlap_months: int) -> Signal:
+    """Score overlapping board memberships."""
+
+    weight = 0.45 + 0.15 * min(1.0, overlap_months / 24)
+
+    return Signal(
+        type=SignalType.SHARED_BOARD,
+        weight=round(weight, 3),
+        evidence=(
+            f"served together on the board of {org} "
+            f"({overlap_months} months overlap)"
+        ),
+        source=PROFILE,
+    )
+
+
+
+def coauthor(
+    title: str,
+    year: int | None,
+    source: str = PROFILE,
+) -> Signal:
+    when = f" ({year})" if year else ""
+
+    return Signal(
+        type=SignalType.COAUTHOR,
+        weight=0.6,
+        evidence=f"co-authored '{title}'{when}",
+        source=source,
+    )
+
+
 def works_at(org: str, title: str | None, current: bool) -> Signal:
     role = f"{title} at {org}" if title else org
     return Signal(

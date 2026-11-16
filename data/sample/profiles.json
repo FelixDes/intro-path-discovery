@@ -12,6 +12,13 @@
     "id": "anna-smirnova-demo",
     "name": "Anna Smirnova",
     "headline": "ML Engineer at Globex",
+    "boards": [
+      {
+        "org": "Demo Research Council",
+        "start": "2021-01-01",
+        "end": "2023-06-30"
+      }
+    ],
     "positions": [
       {"org": "Acme", "title": "Data Analyst", "start": "2017-09-01", "end": "2021-02-01"},
       {"org": "Globex", "title": "ML Engineer", "start": "2021-03-01", "end": null}
@@ -20,6 +27,13 @@
   {
     "id": "dmitry-orlov-demo",
     "name": "Dmitry Orlov",
+    "publications": [
+      {
+        "work_id": "https://doi.org/10.5555/demo-graph-2024",
+        "title": "Graph-Based Research Collaboration",
+        "year": 2024
+      }
+    ],
     "positions": [
       {"org": "Acme Inc.", "title": "Data Scientist", "start": "2019-01-01", "end": "2022-01-01"},
       {"org": "Hooli", "title": "Data Scientist", "start": "2022-02-01", "end": null}
@@ -28,6 +42,20 @@
   {
     "id": "elena-petrova-demo",
     "name": "Elena Petrova",
+    "boards": [
+      {
+        "org": "Demo Research Council",
+        "start": "2022-01-01",
+        "end": "2024-01-01"
+      }
+    ],
+    "publications": [
+      {
+        "work_id": "10.5555/demo-graph-2024",
+        "title": "Graph-Based Research Collaboration",
+        "year": 2024
+      }
+    ],
     "positions": [
       {"org": "ITMO University", "title": "Researcher", "start": "2018-09-01", "end": null}
     ],
