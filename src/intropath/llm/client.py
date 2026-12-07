@@ -59,7 +59,7 @@ class LLMClient:
             try:
                 return schema.model_validate_json(_strip_code_fence(text))
             except ValidationError as err:
-                log.warning("%s: invalid JSON from LLM (attempt %d): %s", task, attempt + 1, err)
+                log.warning("%s: invalid JSON from LLM (attempt %d)", task, attempt + 1)
                 messages += [
                     {"role": "assistant", "content": text},
                     {"role": "user", "content": f"Invalid JSON: {err}. Send the fixed JSON."},
@@ -75,8 +75,10 @@ class LLMClient:
                 response_format={"type": "json_object"},
             )
         except OpenAIError as err:
-            raise LLMError(f"{task}: {err}") from err
+            raise LLMError(f"{task}: ошибка соединения или ответа провайдера") from err
         latency = time.perf_counter() - started
+        if not response.choices:
+            raise LLMError(f"{task}: провайдер вернул пустой список ответов")
         text = response.choices[0].message.content or ""
         usage = response.usage
         log.info(
@@ -87,14 +89,12 @@ class LLMClient:
             usage.prompt_tokens if usage else None,
             usage.completion_tokens if usage else None,
         )
-        self._trace(task, messages, text, latency, usage.model_dump() if usage else None)
+        self._trace(task, latency, usage.model_dump() if usage else None)
         return text
 
     def _trace(
         self,
         task: str,
-        messages: list[dict[str, str]],
-        answer: str,
         latency: float,
         usage: dict | None,
     ) -> None:
@@ -106,8 +106,6 @@ class LLMClient:
             "model": self.model,
             "latency_s": round(latency, 3),
             "usage": usage,
-            "messages": messages,
-            "answer": answer,
         }
         self._trace_file.parent.mkdir(parents=True, exist_ok=True)
         with self._trace_file.open("a", encoding="utf-8") as f:

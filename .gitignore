@@ -6,12 +6,43 @@ __pycache__/
 .ruff_cache/
 dist/
 
-# Secrets
+# Local configuration and credentials
 .env
+.env.*
+!/.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+credentials.json
+secrets.json
 
-# Real personal data never goes to the public repo: only data/sample is committed.
+# Local exports, profiles and traces, including copies outside data/.
+*.csv
+*.zip
+profiles.json
+logs/
+*.log
+*.jsonl
+private/
+exports/
+
+# Allow only the named public fixtures and evaluation artifacts under data/.
 data/*
 !data/sample/
+data/sample/*
+!data/sample/Connections.csv
+!data/sample/messages.csv
+!data/sample/profiles.json
+!data/eval/
+data/eval/*
+!data/eval/README.md
+!data/eval/scenarios.json
+!data/eval/results.json
+!data/eval/network/
+data/eval/network/*
+!data/eval/network/Connections.csv
+!data/eval/network/messages.csv
+!data/eval/network/profiles.json
 !data/README.md
 
 # Slidev

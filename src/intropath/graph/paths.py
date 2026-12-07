@@ -20,7 +20,9 @@ _MAX_CANDIDATES = 200
 
 
 def find_paths(graph: nx.Graph, target: str, k: int = 5, max_hops: int = 3) -> list[IntroPath]:
-    if target == ME or target not in graph or not nx.has_path(graph, ME, target):
+    if k <= 0 or ME not in graph or target == ME or target not in graph:
+        return []
+    if not nx.has_path(graph, ME, target):
         return []
     found = []
     candidates = nx.shortest_simple_paths(graph, ME, target, weight="cost")
@@ -41,11 +43,19 @@ def find_company_paths(
     The company becomes a temporary sink node linked to its employees. It is added to a
     copy so that it can never be an intermediate hop and the shared graph stays untouched.
     """
+    if not normalize_org(company):
+        return []
+    query_graph = company_graph(graph, company)
+    return find_paths(query_graph, COMPANY_TARGET, k=k, max_hops=max_hops + 1)
+
+
+def company_graph(graph: nx.Graph, company: str) -> nx.Graph:
+    """Add the same company endpoint for both weighted and unweighted search."""
     key = normalize_org(company)
     query_graph = graph.copy()
     query_graph.add_node(COMPANY_TARGET, label=company)
     for node, person in graph.nodes(data="person"):
-        if person is None:
+        if person is None or node == ME:
             continue
         roles = [
             scoring.works_at(pos.org, pos.title, pos.is_current)
@@ -55,8 +65,7 @@ def find_company_paths(
         if roles:
             best = max(roles, key=lambda s: s.weight)
             add_signal(query_graph, Edge(a=node, b=COMPANY_TARGET, signal=best))
-    # The target itself is one hop, so allow one more than for a person.
-    return find_paths(query_graph, COMPANY_TARGET, k=k, max_hops=max_hops + 1)
+    return query_graph
 
 
 def _to_intro_path(graph: nx.Graph, nodes: list[str]) -> IntroPath:

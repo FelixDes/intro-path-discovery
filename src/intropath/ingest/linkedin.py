@@ -13,6 +13,7 @@ import re
 from collections import Counter
 from datetime import date, datetime
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from intropath.graph import scoring
 from intropath.models import ME, Edge, Person, Position
@@ -29,29 +30,57 @@ class ExportFormatError(ValueError):
 
 def profile_id(url: str) -> str:
     """https://www.linkedin.com/in/jane-doe-1a2b/ -> jane-doe-1a2b"""
-    return url.strip().rstrip("/").rsplit("/", 1)[-1].lower()
+    try:
+        parsed = urlsplit(url.strip())
+        host = (parsed.hostname or "").casefold()
+        path = parsed.path.rstrip("/")
+    except ValueError:
+        return ""
+    if host and host != "linkedin.com" and not host.endswith(".linkedin.com"):
+        return ""
+    if not path or path in {"/in", "/pub"} or any(char.isspace() for char in path):
+        return ""
+    return path.rsplit("/", 1)[-1].casefold()
 
 
-def _rows(text: str, first_column: str) -> list[dict[str, str]]:
-    # Connections.csv starts with a free-text "Notes:" block before the real header.
-    match = re.search(rf"^{re.escape(first_column)},", text, re.MULTILINE)
-    if match is None:
-        raise ExportFormatError(f"no header row starting with {first_column!r}")
-    return list(csv.DictReader(io.StringIO(text[match.start() :])))
+def _rows(text: str, required: tuple[str, ...]) -> list[dict[str, str]]:
+    # LinkedIn can prefix the CSV with free-text notes and a blank line.
+    stream = io.StringIO(text.lstrip("\ufeff"), newline="")
+    try:
+        for line in stream:
+            columns = next(csv.reader([line]), [])
+            if required[0] in columns:
+                break
+        else:
+            raise ExportFormatError(f"Не найден заголовок CSV с полем {required[0]}.")
+        missing = [field for field in required if field not in columns]
+        if missing:
+            raise ExportFormatError("В CSV отсутствуют столбцы: " + ", ".join(missing))
+        if len(set(columns)) != len(columns):
+            raise ExportFormatError("В заголовке CSV повторяется столбец.")
+        rows = list(csv.DictReader(stream, fieldnames=columns, strict=True))
+        if any(None in row for row in rows):
+            raise ExportFormatError("В строке CSV больше значений, чем столбцов.")
+        return rows
+    except csv.Error as err:
+        raise ExportFormatError("Некорректные кавычки или структура CSV.") from err
 
 
 def parse_connections(text: str) -> tuple[list[Person], list[Edge]]:
     people, edges = [], []
-    for row in _rows(text, "First Name"):
+    seen = set()
+    rows = _rows(text, ("First Name", "Last Name", "URL"))
+    for row in rows:
         url = (row.get("URL") or "").strip()
-        name = f"{row.get('First Name') or ''} {row.get('Last Name') or ''}".strip()
-        if not url or not name:
-            log.warning("skipping connection without URL or name")
+        name = " ".join((f"{row['First Name'] or ''} {row['Last Name'] or ''}").split())
+        pid = profile_id(url)
+        if not name or not pid or pid in {ME, "target:company"} or pid in seen:
             continue
+        seen.add(pid)
         company = (row.get("Company") or "").strip()
         title = (row.get("Position") or "").strip() or None
         person = Person(
-            id=profile_id(url),
+            id=pid,
             name=name,
             linkedin_url=url,
             headline=title,
@@ -60,26 +89,36 @@ def parse_connections(text: str) -> tuple[list[Person], list[Edge]]:
         people.append(person)
         connected_on = _parse_date(row.get("Connected On"), "%d %b %Y")
         edges.append(Edge(a=ME, b=person.id, signal=scoring.connection(connected_on)))
+    if rows and not people:
+        raise ExportFormatError("В CSV нет контактов с именем и URL профиля.")
     log.info("parsed %d connections", len(people))
     return people, edges
 
 
-def parse_messages(text: str, as_of: date) -> list[Edge]:
+def parse_messages(text: str, as_of: date, contacts: set[str] | None = None) -> list[Edge]:
     """One MESSAGES signal per counterpart, from message count and recency."""
-    rows = _rows(text, "CONVERSATION ID")
+    rows = _rows(text, ("CONVERSATION ID", "SENDER PROFILE URL", "RECIPIENT PROFILE URLS", "DATE"))
     participants = [_participants(row) for row in rows]
     # The export owner takes part in every conversation, so they are the most frequent URL.
     seen = Counter(url for urls in participants for url in urls)
     if not seen:
         return []
-    owner = seen.most_common(1)[0][0]
+    most_rows = max(seen.values())
+    owners = {pid for pid, count in seen.items() if count == most_rows}
+    if contacts:
+        owners -= contacts
+    if len(owners) != 1:
+        log.warning("Не удалось однозначно определить владельца переписки. Сигнал пропущен.")
+        return []
+    owner = owners.pop()
 
     counts: Counter[str] = Counter()
     last: dict[str, date] = {}
     for row, urls in zip(rows, participants, strict=True):
         sent = _parse_date((row.get("DATE") or "")[:10], "%Y-%m-%d")
-        for url in urls - {owner}:
-            pid = profile_id(url)
+        if owner not in urls:
+            continue
+        for pid in sorted(urls - {owner}):
             counts[pid] += 1
             if sent and (pid not in last or sent > last[pid]):
                 last[pid] = sent
@@ -98,13 +137,13 @@ def read_export(export_dir: Path, as_of: date) -> tuple[list[Person], list[Edge]
     people, edges = parse_connections(_read(export_dir / CONNECTIONS_FILE))
     messages = export_dir / MESSAGES_FILE
     if messages.exists():
-        edges += parse_messages(_read(messages), as_of)
+        edges += parse_messages(_read(messages), as_of, {p.id for p in people})
     return people, edges
 
 
 def _participants(row: dict[str, str]) -> set[str]:
     raw = f"{row.get('SENDER PROFILE URL') or ''} {row.get('RECIPIENT PROFILE URLS') or ''}"
-    return {url for url in re.split(r"[\s,]+", raw) if url}
+    return {profile_id(url) for url in re.split(r"[\s,]+", raw) if url} - {""}
 
 
 def _parse_date(value: str | None, fmt: str) -> date | None:
@@ -113,7 +152,7 @@ def _parse_date(value: str | None, fmt: str) -> date | None:
     try:
         return datetime.strptime(value.strip(), fmt).date()
     except ValueError:
-        log.warning("unparseable date %r", value)
+        log.warning("Пропущена некорректная дата в CSV.")
         return None
 
 

@@ -1,0 +1,116 @@
+{
+  "version": "cp2-v1",
+  "as_of": "2026-12-07",
+  "network": "network",
+  "offers": {
+    "me": {
+      "ada": 1,
+      "ben": 2,
+      "cy": 2,
+      "dia": 2,
+      "eli": 1,
+      "fox": 1
+    },
+    "ada": {
+      "iris": 1,
+      "mara": 2
+    },
+    "ben": {
+      "june": 1,
+      "kai": 2,
+      "lio": 1
+    },
+    "cy": {
+      "kai": 1,
+      "pax": 2
+    },
+    "dia": {
+      "iris": 2,
+      "lio": 1,
+      "fox": 1
+    },
+    "eli": {
+      "mara": 1,
+      "otto": 2,
+      "june": 2
+    },
+    "fox": {
+      "june": 2,
+      "nico": 1
+    },
+    "iris": {
+      "otto": 2
+    },
+    "lio": {
+      "pax": 1
+    },
+    "nico": {
+      "mara": 1
+    }
+  },
+  "company_access": {
+    "Arbor Labs": {
+      "ada": 1,
+      "iris": 2,
+      "ben": 1
+    },
+    "Beacon": {
+      "ben": 1,
+      "june": 2
+    },
+    "Cinder": {
+      "cy": 1,
+      "kai": 2
+    },
+    "Delta": {
+      "dia": 1,
+      "lio": 2
+    },
+    "Ember": {
+      "eli": 1,
+      "mara": 2
+    },
+    "Fjord": {
+      "fox": 2,
+      "nico": 2
+    },
+    "Grove": {
+      "otto": 2,
+      "pax": 2
+    },
+    "Remote": {
+      "uma": 2
+    },
+    "Missing Firm": {}
+  },
+  "people": [
+    "ada",
+    "ben",
+    "cy",
+    "dia",
+    "eli",
+    "fox",
+    "iris",
+    "june",
+    "kai",
+    "lio",
+    "mara",
+    "nico",
+    "otto",
+    "pax",
+    "uma",
+    "void",
+    "absent"
+  ],
+  "companies": [
+    "Arbor Labs",
+    "Beacon",
+    "Cinder",
+    "Delta",
+    "Ember",
+    "Fjord",
+    "Grove",
+    "Remote",
+    "Missing Firm"
+  ]
+}

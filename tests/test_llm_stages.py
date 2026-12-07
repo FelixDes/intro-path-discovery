@@ -19,6 +19,7 @@ class FakeLLM:
 def test_parse_month():
     assert parse_month("2019-03") == date(2019, 3, 1)
     assert parse_month("2019") == date(2019, 1, 1)
+    assert parse_month("0000") is None
     assert parse_month("Present") is None
     assert parse_month("2019-13") is None
 

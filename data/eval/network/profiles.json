@@ -1,0 +1,354 @@
+[
+  {
+    "id": "ada",
+    "name": "Demo Ada",
+    "positions": [
+      {
+        "org": "Arbor Labs",
+        "start": "2021-01-01",
+        "end": null
+      }
+    ],
+    "boards": [
+      {
+        "org": "Demo Council 1",
+        "start": "2020-01-01",
+        "end": "2023-01-01"
+      }
+    ],
+    "education": [
+      {
+        "school": "Demo School 0",
+        "start_year": 2016,
+        "end_year": 2020
+      }
+    ]
+  },
+  {
+    "id": "ben",
+    "name": "Demo Ben",
+    "positions": [
+      {
+        "org": "Beacon",
+        "start": "2021-01-01",
+        "end": null
+      },
+      {
+        "org": "Arbor Labs",
+        "start": "2017-01-01",
+        "end": "2019-01-01"
+      }
+    ],
+    "publications": [
+      {
+        "work_id": "demo:work-2",
+        "title": "Demo study 2"
+      }
+    ],
+    "education": [
+      {
+        "school": "Demo School 2",
+        "start_year": 2016,
+        "end_year": 2020
+      }
+    ]
+  },
+  {
+    "id": "cy",
+    "name": "Demo Cy",
+    "positions": [
+      {
+        "org": "Cinder",
+        "start": null,
+        "end": null
+      }
+    ],
+    "publications": [
+      {
+        "work_id": "demo:work-4",
+        "title": "Demo study 4"
+      }
+    ]
+  },
+  {
+    "id": "dia",
+    "name": "Demo Dia",
+    "positions": [
+      {
+        "org": "Delta",
+        "start": "2021-01-01",
+        "end": null
+      }
+    ],
+    "publications": [
+      {
+        "work_id": "demo:work-0",
+        "title": "Demo study 0"
+      },
+      {
+        "work_id": "demo:work-6",
+        "title": "Demo study 6"
+      }
+    ],
+    "education": [
+      {
+        "school": "Demo School 1",
+        "start_year": 2016,
+        "end_year": 2020
+      }
+    ]
+  },
+  {
+    "id": "eli",
+    "name": "Demo Eli",
+    "positions": [
+      {
+        "org": "Ember",
+        "start": "2021-01-01",
+        "end": null
+      }
+    ],
+    "publications": [
+      {
+        "work_id": "demo:work-3",
+        "title": "Demo study 3"
+      }
+    ],
+    "boards": [
+      {
+        "org": "Demo Council 2",
+        "start": "2020-01-01",
+        "end": "2023-01-01"
+      }
+    ]
+  },
+  {
+    "id": "fox",
+    "name": "Demo Fox",
+    "positions": [
+      {
+        "org": "Fjord",
+        "start": "2021-01-01",
+        "end": null
+      }
+    ],
+    "publications": [
+      {
+        "work_id": "demo:work-6",
+        "title": "Demo study 6"
+      }
+    ],
+    "boards": [
+      {
+        "org": "Demo Council 0",
+        "start": "2020-01-01",
+        "end": "2023-01-01"
+      }
+    ]
+  },
+  {
+    "id": "iris",
+    "name": "Demo Iris",
+    "positions": [
+      {
+        "org": "Arbor Labs Inc.",
+        "start": "2021-01-01",
+        "end": null
+      }
+    ],
+    "publications": [
+      {
+        "work_id": "demo:work-0",
+        "title": "Demo study 0"
+      },
+      {
+        "work_id": "demo:work-1",
+        "title": "Demo study 1"
+      }
+    ]
+  },
+  {
+    "id": "june",
+    "name": "Demo June",
+    "positions": [
+      {
+        "org": "Beacon",
+        "start": "2021-01-01",
+        "end": null
+      }
+    ],
+    "publications": [
+      {
+        "work_id": "demo:work-3",
+        "title": "Demo study 3"
+      }
+    ],
+    "boards": [
+      {
+        "org": "Demo Council 0",
+        "start": "2020-01-01",
+        "end": "2023-01-01"
+      }
+    ]
+  },
+  {
+    "id": "kai",
+    "name": "Demo Kai",
+    "positions": [
+      {
+        "org": "Cinder",
+        "start": "2021-01-01",
+        "end": null
+      }
+    ],
+    "publications": [
+      {
+        "work_id": "demo:work-2",
+        "title": "Demo study 2"
+      }
+    ],
+    "education": [
+      {
+        "school": "Demo School 1",
+        "start_year": 2016,
+        "end_year": 2020
+      }
+    ]
+  },
+  {
+    "id": "lio",
+    "name": "Demo Lio",
+    "positions": [
+      {
+        "org": "Delta",
+        "start": "2021-01-01",
+        "end": null
+      }
+    ],
+    "boards": [
+      {
+        "org": "Demo Council 3",
+        "start": "2020-01-01",
+        "end": "2023-01-01"
+      }
+    ],
+    "education": [
+      {
+        "school": "Demo School 2",
+        "start_year": 2016,
+        "end_year": 2020
+      }
+    ]
+  },
+  {
+    "id": "mara",
+    "name": "Demo Mara",
+    "positions": [
+      {
+        "org": "Ember",
+        "start": "2021-01-01",
+        "end": null
+      }
+    ],
+    "publications": [
+      {
+        "work_id": "demo:work-5",
+        "title": "Demo study 5"
+      }
+    ],
+    "boards": [
+      {
+        "org": "Demo Council 1",
+        "start": "2020-01-01",
+        "end": "2023-01-01"
+      }
+    ]
+  },
+  {
+    "id": "nico",
+    "name": "Demo Nico",
+    "positions": [
+      {
+        "org": "Fjord",
+        "start": "2021-01-01",
+        "end": null
+      }
+    ],
+    "publications": [
+      {
+        "work_id": "demo:work-5",
+        "title": "Demo study 5"
+      }
+    ],
+    "education": [
+      {
+        "school": "Demo School 0",
+        "start_year": 2016,
+        "end_year": 2020
+      }
+    ]
+  },
+  {
+    "id": "otto",
+    "name": "Demo Otto",
+    "positions": [
+      {
+        "org": "Grove",
+        "start": "2021-01-01",
+        "end": null
+      }
+    ],
+    "publications": [
+      {
+        "work_id": "demo:work-1",
+        "title": "Demo study 1"
+      }
+    ],
+    "boards": [
+      {
+        "org": "Demo Council 2",
+        "start": "2020-01-01",
+        "end": "2023-01-01"
+      }
+    ]
+  },
+  {
+    "id": "pax",
+    "name": "Demo Pax",
+    "positions": [
+      {
+        "org": "Grove",
+        "start": "2021-01-01",
+        "end": null
+      }
+    ],
+    "publications": [
+      {
+        "work_id": "demo:work-4",
+        "title": "Demo study 4"
+      }
+    ],
+    "boards": [
+      {
+        "org": "Demo Council 3",
+        "start": "2020-01-01",
+        "end": "2023-01-01"
+      }
+    ]
+  },
+  {
+    "id": "uma",
+    "name": "Demo Uma",
+    "positions": [
+      {
+        "org": "Remote",
+        "start": "2021-01-01",
+        "end": null
+      }
+    ]
+  },
+  {
+    "id": "void",
+    "name": "Demo Void"
+  }
+]

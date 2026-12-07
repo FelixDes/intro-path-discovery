@@ -37,7 +37,6 @@ class BoardMembership(BaseModel):
     end: date | None = None  # None: current membership
 
 
-
 class Publication(BaseModel):
     """Publication identified by DOI or OpenAlex ID."""
 
@@ -46,8 +45,6 @@ class Publication(BaseModel):
     year: int | None = None
     doi: str | None = None
     source: str = "profile"
-
-
 
 
 class Person(BaseModel):
@@ -61,7 +58,6 @@ class Person(BaseModel):
 
     boards: list[BoardMembership] = Field(default_factory=list)
     publications: list[Publication] = Field(default_factory=list)
-
 
 
 class SignalType(StrEnum):

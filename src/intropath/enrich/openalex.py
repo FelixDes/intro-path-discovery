@@ -1,4 +1,3 @@
-
 """Fetch publications from the OpenAlex API."""
 
 from __future__ import annotations
@@ -36,9 +35,7 @@ def normalize_author_id(value: str) -> str:
     match = _AUTHOR_ID.fullmatch(value.strip())
 
     if not match:
-        raise OpenAlexError(
-            "Введите OpenAlex Author ID вида A5023888391."
-        )
+        raise OpenAlexError("Введите OpenAlex Author ID вида A5023888391.")
 
     return match.group(1).upper()
 
@@ -50,9 +47,7 @@ def _get_json(
 ) -> dict:
     url = f"{API_ROOT}/{path}?{urlencode(params)}"
 
-    headers = {
-        "User-Agent": "IntroPathDiscovery/0.1"
-    }
+    headers = {"User-Agent": "IntroPathDiscovery/0.1"}
 
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
@@ -65,38 +60,24 @@ def _get_json(
 
     except HTTPError as exc:
         if exc.code == 404:
-            raise OpenAlexError(
-                "Автор не найден. Проверьте Author ID."
-            ) from exc
+            raise OpenAlexError("Автор не найден. Проверьте Author ID.") from exc
 
         if exc.code == 429:
-            raise OpenAlexError(
-                "Лимит OpenAlex исчерпан. Повторите позже."
-            ) from exc
+            raise OpenAlexError("Лимит OpenAlex исчерпан. Повторите позже.") from exc
 
         if exc.code in (401, 403):
-            raise OpenAlexError(
-                "Проверьте API-ключ и его активацию."
-            ) from exc
+            raise OpenAlexError("Проверьте API-ключ и его активацию.") from exc
 
-        raise OpenAlexError(
-            f"Ошибка OpenAlex: HTTP {exc.code}"
-        ) from exc
+        raise OpenAlexError(f"Ошибка OpenAlex: HTTP {exc.code}") from exc
 
     except (URLError, TimeoutError) as exc:
-        raise OpenAlexError(
-            "Нет соединения с OpenAlex."
-        ) from exc
+        raise OpenAlexError("Нет соединения с OpenAlex.") from exc
 
     except (json.JSONDecodeError, UnicodeDecodeError) as exc:
-        raise OpenAlexError(
-            "OpenAlex вернул некорректный JSON."
-        ) from exc
+        raise OpenAlexError("OpenAlex вернул некорректный JSON.") from exc
 
     if not isinstance(payload, dict):
-        raise OpenAlexError(
-            "Неожиданный формат ответа OpenAlex."
-        )
+        raise OpenAlexError("Неожиданный формат ответа OpenAlex.")
 
     return payload
 
@@ -115,22 +96,16 @@ def fetch_author_works(
         api_key,
     )
 
-    canonical_id = normalize_author_id(
-        str(author["id"])
-    )
+    canonical_id = normalize_author_id(str(author["id"]))
     author_name = str(author["display_name"])
 
     response = _get_json(
         "works",
         {
-            "filter": (
-                f"authorships.author.id:{canonical_id}"
-            ),
+            "filter": (f"authorships.author.id:{canonical_id}"),
             "sort": "publication_date:desc",
             "per_page": 100,
-            "select": (
-                "id,display_name,publication_year,doi"
-            ),
+            "select": ("id,display_name,publication_year,doi"),
         },
         api_key,
     )
@@ -154,11 +129,7 @@ def fetch_author_works(
 
         publications.append(publication)
 
-    total = int(
-        response.get("meta", {}).get(
-            "count", len(publications)
-        )
-    )
+    total = int(response.get("meta", {}).get("count", len(publications)))
 
     return AuthorWorks(
         author_id=canonical_id,

@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     llm_api_key: str | None = None
     llm_model: str | None = None
     llm_timeout_s: float = 60.0
-    # Every LLM call (prompt, answer, latency, tokens) is appended here for debugging and eval.
+    # Only operational metadata is recorded. Never persist prompts, answers or credentials.
     llm_trace_file: Path | None = Path("data/logs/llm_calls.jsonl")
 
     log_level: str = "INFO"

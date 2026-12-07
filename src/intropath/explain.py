@@ -33,6 +33,17 @@ def describe_path(path: IntroPath, labels: Mapping[str, str]) -> str:
     return "\n".join(lines)
 
 
+def path_rationale(path: IntroPath, labels: Mapping[str, str]) -> str:
+    """Explain the limiting hop using only evidence already attached to the path."""
+    weakest = min(path.hops, key=lambda hop: hop.strength)
+    evidence = "; ".join(signal.evidence for signal in weakest.signals)
+    src, dst = (labels.get(node, node) for node in (weakest.src, weakest.dst))
+    return (
+        f"Силу пути ограничивает звено {src} → {dst} ({weakest.strength:.2f}). "
+        f"Основание — {evidence}."
+    )
+
+
 def explain_path(
     llm: StructuredLLM, path: IntroPath, labels: Mapping[str, str], language: str = "Russian"
 ) -> PathExplanation:

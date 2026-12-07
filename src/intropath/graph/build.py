@@ -12,7 +12,6 @@ from datetime import date
 import networkx as nx
 
 from intropath.graph import scoring
-
 from intropath.models import (
     ME,
     BoardMembership,
@@ -36,7 +35,6 @@ def add_signal(graph: nx.Graph, edge: Edge) -> None:
     # Path strength is the product of edge strengths, so the strongest path is the
     # shortest one under cost = -log(strength).
     data["cost"] = -math.log(max(data["strength"], 1e-9))
-
 
 
 def build_graph(
@@ -74,7 +72,6 @@ def build_graph(
     return graph
 
 
-
 def overlap_months(p: Position, q: Position, as_of: date) -> int | None:
     """Months two positions overlapped; None when both are current but undated."""
     if p.start is None or q.start is None:
@@ -88,7 +85,8 @@ def colleague_edges(people: list[Person], as_of: date) -> Iterator[Edge]:
     by_org: dict[str, list[tuple[Person, Position]]] = defaultdict(list)
     for person in people:
         for pos in person.positions:
-            by_org[normalize_org(pos.org)].append((person, pos))
+            if key := normalize_org(pos.org):
+                by_org[key].append((person, pos))
 
     # One signal per pair and organization, even if someone held several positions there.
     best: dict[tuple[str, str, str], Signal] = {}
@@ -110,7 +108,7 @@ def classmate_edges(people: list[Person]) -> Iterator[Edge]:
     by_school: dict[str, list[tuple[Person, Education]]] = defaultdict(list)
     for person in people:
         for edu in person.education:
-            if edu.start_year and edu.end_year:
+            if edu.start_year and edu.end_year and normalize_org(edu.school):
                 by_school[normalize_org(edu.school)].append((person, edu))
 
     for students in by_school.values():
@@ -126,9 +124,7 @@ def board_edges(
 ) -> Iterator[Edge]:
     """Link people with overlapping board memberships."""
 
-    by_org: dict[
-        str, list[tuple[Person, BoardMembership]]
-    ] = defaultdict(list)
+    by_org: dict[str, list[tuple[Person, BoardMembership]]] = defaultdict(list)
 
     for person in people:
         for board in person.boards:
@@ -141,9 +137,7 @@ def board_edges(
     best: dict[tuple[str, str, str], Signal] = {}
 
     for org_key, memberships in by_org.items():
-        for (a, ba), (b, bb) in itertools.combinations(
-            memberships, 2
-        ):
+        for (a, ba), (b, bb) in itertools.combinations(memberships, 2):
             if a.id == b.id:
                 continue
 
@@ -155,20 +149,14 @@ def board_edges(
 
             months = max(
                 1,
-                (end.year - start.year) * 12
-                + end.month - start.month,
+                (end.year - start.year) * 12 + end.month - start.month,
             )
 
-            candidate = scoring.shared_board(
-                ba.org, months
-            )
+            candidate = scoring.shared_board(ba.org, months)
 
             pair = (*sorted((a.id, b.id)), org_key)
 
-            if (
-                pair not in best
-                or candidate.weight > best[pair].weight
-            ):
+            if pair not in best or candidate.weight > best[pair].weight:
                 best[pair] = candidate
 
     for (a_id, b_id, _), signal in best.items():
@@ -208,18 +196,12 @@ def coauthor_edges(
             key = publication_key(publication.doi or publication.work_id)
 
             if key:
-                by_work[key].append(
-                    (person, publication)
-                )
+                by_work[key].append((person, publication))
 
-    unique: dict[
-        tuple[str, str, str], Signal
-    ] = {}
+    unique: dict[tuple[str, str, str], Signal] = {}
 
     for work_key, authors in by_work.items():
-        for (a, pa), (b, pb) in itertools.combinations(
-            authors, 2
-        ):
+        for (a, pa), (b, pb) in itertools.combinations(authors, 2):
             if a.id == b.id:
                 continue
 
@@ -232,13 +214,8 @@ def coauthor_edges(
                 unique[pair] = scoring.coauthor(
                     pa.title,
                     pa.year or pb.year,
-                    source=(
-                        "openalex"
-                        if pa.source == pb.source == "openalex"
-                        else "profile"
-                        ),
+                    source=("openalex" if pa.source == pb.source == "openalex" else "profile"),
                 )
-
 
     for (a_id, b_id, _), signal in unique.items():
         yield Edge(

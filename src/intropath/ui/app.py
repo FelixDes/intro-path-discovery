@@ -14,7 +14,7 @@ from pydantic import ValidationError
 from intropath.config import Settings
 from intropath.enrich.openalex import OpenAlexError, fetch_author_works
 from intropath.enrich.wikidata import WikidataError, fetch_board_memberships
-from intropath.explain import explain_path
+from intropath.explain import explain_path, path_rationale
 from intropath.graph.build import publication_key
 from intropath.ingest.linkedin import ExportFormatError, parse_connections, parse_messages
 from intropath.llm.client import LLMClient, LLMError
@@ -23,7 +23,6 @@ from intropath.models import ME, IntroPath
 from intropath.resolve.orgs import normalize_org
 from intropath.service import Network, parse_profiles
 
-
 SAMPLE_DIR = Path(__file__).resolve().parents[3] / "data" / "sample"
 
 log = logging.getLogger(__name__)
@@ -31,7 +30,7 @@ settings = Settings()
 setup_logging(settings.log_level)
 
 
-@st.cache_resource(show_spinner="Строю граф связей")
+@st.cache_resource(scope="session", show_spinner="Строю граф связей")
 def load_network(
     connections: str,
     messages: str | None,
@@ -43,7 +42,7 @@ def load_network(
     people, edges = parse_connections(connections)
 
     if messages:
-        edges += parse_messages(messages, today)
+        edges += parse_messages(messages, today, {p.id for p in people})
 
     enriched = parse_profiles(profiles) if profiles else []
     if openalex_profiles:
@@ -74,52 +73,37 @@ def sidebar_network() -> tuple[Network, str] | None:
             "LinkedIn: Settings → Data privacy → Get a copy of your data. "
             "Файлы лежат в скачанном архиве."
         )
-        connections = st.sidebar.file_uploader(
-            "Connections.csv (обязательно)", type="csv"
-        )
-        messages = st.sidebar.file_uploader(
-            "messages.csv (по желанию)", type="csv"
-        )
-        profiles = st.sidebar.file_uploader(
-            "Обогащённые профили, JSON (по желанию)", type="json"
-        )
+        connections = st.sidebar.file_uploader("Connections.csv (обязательно)", type="csv")
+        messages = st.sidebar.file_uploader("messages.csv (по желанию)", type="csv")
+        profiles = st.sidebar.file_uploader("Обогащённые профили, JSON (по желанию)", type="json")
 
         if connections is None:
-            st.info(
-                "Загрузите Connections.csv из экспорта LinkedIn "
-                "или выберите демо-данные."
-            )
+            st.info("Загрузите Connections.csv из экспорта LinkedIn или выберите демо-данные.")
             return None
 
-        texts = [
-            read_upload(connections),
-            read_upload(messages),
-            read_upload(profiles),
-        ]
+        try:
+            texts = [read_upload(f) for f in (connections, messages, profiles)]
+        except UnicodeDecodeError:
+            st.error("Сохраните файлы в кодировке UTF-8 и повторите загрузку.")
+            return None
 
     # Keep imports separate for each dataset.
-    dataset_id = hashlib.sha256(
-        json.dumps(texts, ensure_ascii=False).encode("utf-8")
-    ).hexdigest()[:16]
+    dataset_id = hashlib.sha256(json.dumps(texts, ensure_ascii=False).encode("utf-8")).hexdigest()[
+        :16
+    ]
     updates_key = f"openalex_updates:{dataset_id}"
     updates = st.session_state.get(updates_key, {})
 
     extra = (
-        json.dumps(list(updates.values()), ensure_ascii=False, sort_keys=True)
-        if updates
-        else None
+        json.dumps(list(updates.values()), ensure_ascii=False, sort_keys=True) if updates else None
     )
 
     try:
         return load_network(*texts, extra), updates_key
-    except ExportFormatError:
-        st.error(
-            "Файл не похож на Connections.csv или messages.csv "
-            "из экспорта LinkedIn."
-        )
-    except (ValidationError, ValueError) as err:
-        log.exception("failed to load network")
-        st.error(f"Не удалось прочитать файлы: {err}")
+    except ExportFormatError as err:
+        st.error(str(err))
+    except (ValidationError, ValueError):
+        st.error("Проверьте JSON профилей, обязательные поля id и name и формат дат.")
 
     return None
 
@@ -131,8 +115,7 @@ def sidebar_openalex(net: Network, updates_key: str) -> None:
 
     with st.sidebar.expander("Импорт из OpenAlex", expanded=False):
         st.caption(
-            "Найдите научные статьи автора и добавьте "
-            "подтверждённые совместные публикации в граф."
+            "Найдите научные статьи автора и добавьте подтверждённые совместные публикации в граф."
         )
 
         people = {p.id: p for p in net.people() if p.id != ME}
@@ -152,10 +135,7 @@ def sidebar_openalex(net: Network, updates_key: str) -> None:
             placeholder="Например, A5023888391",
             key="openalex_author_id",
         )
-        st.caption(
-            "ID автора можно скопировать со страницы его профиля "
-            "на openalex.org."
-        )
+        st.caption("ID автора можно скопировать со страницы его профиля на openalex.org.")
 
         if st.button(
             "Найти публикации",
@@ -179,10 +159,7 @@ def sidebar_openalex(net: Network, updates_key: str) -> None:
                     "author_id": found.author_id,
                     "author_name": found.author_name,
                     "total": found.total_works,
-                    "works": [
-                        p.model_dump(mode="json")
-                        for p in found.publications
-                    ],
+                    "works": [p.model_dump(mode="json") for p in found.publications],
                 }
             except OpenAlexError as exc:
                 st.error(str(exc))
@@ -198,20 +175,13 @@ def sidebar_openalex(net: Network, updates_key: str) -> None:
         st.divider()
         st.markdown(f"**Найден автор:** {preview['author_name']}")
         st.caption(f"OpenAlex ID: {preview['author_id']}")
-        st.caption(
-            f"Всего публикаций: {preview['total']} · "
-            f"загружено: {len(preview['works'])}"
-        )
+        st.caption(f"Всего публикаций: {preview['total']} · загружено: {len(preview['works'])}")
 
         for paper in preview["works"][:5]:
-            st.write(
-                f"• {paper['title']} "
-                f"({paper['year'] or 'год неизвестен'})"
-            )
+            st.write(f"• {paper['title']} ({paper['year'] or 'год неизвестен'})")
 
         st.warning(
-            "Проверьте, что найденный автор — действительно "
-            "выбранный контакт, а не однофамилец."
+            "Проверьте, что найденный автор — действительно выбранный контакт, а не однофамилец."
         )
 
         if st.button(
@@ -228,10 +198,7 @@ def sidebar_openalex(net: Network, updates_key: str) -> None:
                 for p in current.publications
             }
             merged.update(
-                {
-                    publication_key(p.get("doi") or p["work_id"]): p
-                    for p in preview["works"]
-                }
+                {publication_key(p.get("doi") or p["work_id"]): p for p in preview["works"]}
             )
 
             # Preserve earlier Wikidata imports for this contact.
@@ -316,10 +283,7 @@ def sidebar_wikidata(net: Network, updates_key: str) -> None:
 
         boards = preview["boards"]
         usable = [b for b in boards if b["usable"]]
-        st.caption(
-            f"Записей о членстве: {len(boards)} · "
-            f"с обеими датами: {len(usable)}"
-        )
+        st.caption(f"Записей о членстве: {len(boards)} · с обеими датами: {len(usable)}")
 
         if not boards:
             st.info("В Wikidata не нашлось записей со свойством board member (P3320).")
@@ -352,8 +316,11 @@ def sidebar_wikidata(net: Network, updates_key: str) -> None:
         ):
             current = people[person_id]
             merged = {
-                (normalize_org(b.org), b.start.isoformat() if b.start else None,
-                 b.end.isoformat() if b.end else None): b.model_dump(mode="json")
+                (
+                    normalize_org(b.org),
+                    b.start.isoformat() if b.start else None,
+                    b.end.isoformat() if b.end else None,
+                ): b.model_dump(mode="json")
                 for b in current.boards
             }
             for b in usable:
@@ -385,19 +352,24 @@ def render_path(rank: int, path: IntroPath, labels: dict[str, str]) -> None:
             signals = "; ".join(s.evidence for s in hop.signals)
             st.markdown(f"- {src} → {dst} ({hop.strength:.2f}): {signals}")
 
+        st.caption(path_rationale(path, labels))
         if not settings.llm_enabled:
             return
 
         # Keep the explanation across reruns.
-        key = "explain:" + "/".join(path.nodes)
+        key = (
+            "explain:"
+            + hashlib.sha256(
+                (path.model_dump_json() + json.dumps([labels.get(n) for n in path.nodes])).encode()
+            ).hexdigest()
+        )
+        st.caption("Кнопка отправит имена и сигналы этого пути настроенной модели.")
         if st.button("Объяснить и написать запрос", key=f"btn-{key}"):
             try:
                 with st.spinner("Спрашиваю LLM"):
-                    st.session_state[key] = explain_path(
-                        LLMClient(settings), path, labels
-                    )
+                    st.session_state[key] = explain_path(LLMClient(settings), path, labels)
             except LLMError as err:
-                log.exception("explain failed")
+                log.warning("LLM explanation failed")
                 st.error(f"LLM недоступна: {err}")
 
         if result := st.session_state.get(key):
@@ -415,10 +387,7 @@ def main() -> None:
         layout="wide",
     )
     st.title("Intro-Path Discovery")
-    st.caption(
-        "Через кого из ваших контактов познакомиться "
-        "с нужным человеком или компанией."
-    )
+    st.caption("Через кого из ваших контактов познакомиться с нужным человеком или компанией.")
 
     # 1. Contacts
     loaded = sidebar_network()
@@ -449,9 +418,7 @@ def main() -> None:
             "Человек",
             list(people),
             index=None,
-            format_func=lambda pid: (
-                f"{people[pid].name} ({people[pid].headline or '-'})"
-            ),
+            format_func=lambda pid: f"{people[pid].name} ({people[pid].headline or '-'})",
             placeholder="Выберите человека",
         )
 

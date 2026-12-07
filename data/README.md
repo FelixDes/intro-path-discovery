@@ -1,12 +1,8 @@
-# data
+# Каталоги данных
 
-Only `sample/` is committed: a synthetic LinkedIn export (all people are fictional) used by
-the demo mode, the CLI examples and the tests.
+- `sample/` содержит вымышленную сеть для демонстрации и интеграционных тестов.
+- `eval/` содержит отдельную синтетическую сеть, условия знакомства и сохранённую оценку. Правила описаны в [методике](eval/README.md).
+- `raw/` и `profiles/` предназначены для локальных экспортов и профилей. Для собственных закрытых наборов оценки используйте, например, `eval-private/`.
+- `logs/llm_calls.jsonl` содержит только метаданные новых запросов к модели. Исторические журналы старых версий могли содержать текст запросов и ответов.
 
-Everything else in this folder is git-ignored, because a real export contains personal data
-of third parties and the repository is public. Suggested layout:
-
-- `raw/<member>/`: unpacked LinkedIn exports of team members
-- `profiles/`: enriched profiles (JSON list of `Person`)
-- `eval/`: labeled validation sets
-- `logs/llm_calls.jsonl`: LLM call trace written by `LLMClient`
+В Git разрешены демонстрационные файлы и перечисленные в `.gitignore` файлы публичной синтетической оценки. Реальные контакты и ключи храните отдельно.

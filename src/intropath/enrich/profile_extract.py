@@ -54,4 +54,4 @@ def parse_month(value: str | None) -> date | None:
     if match is None:
         return None
     year, month = int(match[1]), int(match[2] or 1)
-    return date(year, month, 1) if 1 <= month <= 12 else None
+    return date(year, month, 1) if year > 0 and 1 <= month <= 12 else None

@@ -13,17 +13,18 @@ from pydantic import TypeAdapter
 from intropath.graph.build import build_graph
 from intropath.graph.paths import COMPANY_TARGET, find_company_paths, find_paths
 from intropath.ingest import linkedin
-from intropath.models import Edge, IntroPath, Person
+from intropath.models import ME, Edge, IntroPath, Person
 from intropath.resolve.orgs import normalize_org
 
 log = logging.getLogger(__name__)
 
-_profiles = TypeAdapter(list[Person])
+_profiles = TypeAdapter(Person | list[Person])
 
 
 def parse_profiles(text: str) -> list[Person]:
-    """Enriched profiles: a JSON list of Person, as produced by the enrichment stage."""
-    return _profiles.validate_json(text)
+    """Accept a JSON list or the single Person emitted by the extract command."""
+    parsed = _profiles.validate_json(text)
+    return [parsed] if isinstance(parsed, Person) else parsed
 
 
 def merge_people(base: Iterable[Person], enriched: Iterable[Person]) -> list[Person]:
@@ -34,16 +35,14 @@ def merge_people(base: Iterable[Person], enriched: Iterable[Person]) -> list[Per
         if old is None:
             merged[p.id] = p
             continue
-        
+
         merged[p.id] = old.model_copy(
             update={
                 "headline": p.headline or old.headline,
                 "positions": p.positions or old.positions,
                 "education": p.education or old.education,
                 "boards": p.boards or old.boards,
-                "publications": (
-                    p.publications or old.publications
-                ),
+                "publications": (p.publications or old.publications),
             }
         )
 
@@ -75,7 +74,7 @@ class Network:
 
     def labels(self, company: str | None = None) -> dict[str, str]:
         """Node id -> display name; pass the company to label a company query's target."""
-        labels = dict(self.graph.nodes(data="label"))
+        labels = {node: label or node for node, label in self.graph.nodes(data="label")}
         if company:
             labels[COMPANY_TARGET] = company
         return labels
@@ -88,15 +87,16 @@ class Network:
         names: dict[str, str] = {}
         for person in self.people():
             for pos in person.positions:
-                names.setdefault(normalize_org(pos.org), pos.org)
+                if person.id != ME and (key := normalize_org(pos.org)):
+                    names.setdefault(key, pos.org)
         return sorted(names.values())
 
     def paths_to_person(self, person_id: str, k: int = 5) -> list[IntroPath]:
         paths = find_paths(self.graph, person_id, k=k)
-        log.info("query person=%s -> %d paths", person_id, len(paths))
+        log.info("person query returned %d paths", len(paths))
         return paths
 
     def paths_to_company(self, company: str, k: int = 5) -> list[IntroPath]:
         paths = find_company_paths(self.graph, company, k=k)
-        log.info("query company=%r -> %d paths", company, len(paths))
+        log.info("company query returned %d paths", len(paths))
         return paths

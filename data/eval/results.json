@@ -1,0 +1,2201 @@
+{
+  "version": "cp2-v1",
+  "as_of": "2026-12-07",
+  "nodes": 17,
+  "edges": 27,
+  "queries": 26,
+  "ranked_queries": 21,
+  "empty_queries": 5,
+  "summary": {
+    "weighted": {
+      "nDCG@5": 0.9404894944066453,
+      "Precision@3": 0.6349206349206349,
+      "MRR@5": 1.0,
+      "Recall@5": 0.9722222222222222,
+      "correct_empty": 5
+    },
+    "bfs": {
+      "nDCG@5": 0.8992028302825246,
+      "Precision@3": 0.6984126984126984,
+      "MRR@5": 0.9761904761904762,
+      "Recall@5": 0.9507936507936507,
+      "correct_empty": 5
+    }
+  },
+  "interpretation": "Макросредние по запросам с допустимыми цепочками условного знакомства. Переносимость на реальные сети не измерялась.",
+  "details": [
+    {
+      "kind": "person",
+      "target": "ada",
+      "expected": [
+        {
+          "nodes": [
+            "me",
+            "ada"
+          ],
+          "grade": 1
+        }
+      ],
+      "weighted": {
+        "top5": [
+          [
+            "me",
+            "ada"
+          ],
+          [
+            "me",
+            "dia",
+            "iris",
+            "ada"
+          ],
+          [
+            "me",
+            "eli",
+            "mara",
+            "ada"
+          ],
+          [
+            "me",
+            "fox",
+            "nico",
+            "ada"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      },
+      "bfs": {
+        "top5": [
+          [
+            "me",
+            "ada"
+          ],
+          [
+            "me",
+            "dia",
+            "iris",
+            "ada"
+          ],
+          [
+            "me",
+            "eli",
+            "mara",
+            "ada"
+          ],
+          [
+            "me",
+            "fox",
+            "nico",
+            "ada"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      }
+    },
+    {
+      "kind": "person",
+      "target": "ben",
+      "expected": [
+        {
+          "nodes": [
+            "me",
+            "ben"
+          ],
+          "grade": 2
+        }
+      ],
+      "weighted": {
+        "top5": [
+          [
+            "me",
+            "ben"
+          ],
+          [
+            "me",
+            "fox",
+            "june",
+            "ben"
+          ],
+          [
+            "me",
+            "eli",
+            "june",
+            "ben"
+          ],
+          [
+            "me",
+            "dia",
+            "lio",
+            "ben"
+          ],
+          [
+            "me",
+            "dia",
+            "kai",
+            "ben"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      },
+      "bfs": {
+        "top5": [
+          [
+            "me",
+            "ben"
+          ],
+          [
+            "me",
+            "cy",
+            "kai",
+            "ben"
+          ],
+          [
+            "me",
+            "dia",
+            "kai",
+            "ben"
+          ],
+          [
+            "me",
+            "dia",
+            "lio",
+            "ben"
+          ],
+          [
+            "me",
+            "eli",
+            "june",
+            "ben"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      }
+    },
+    {
+      "kind": "person",
+      "target": "cy",
+      "expected": [
+        {
+          "nodes": [
+            "me",
+            "cy"
+          ],
+          "grade": 2
+        }
+      ],
+      "weighted": {
+        "top5": [
+          [
+            "me",
+            "cy"
+          ],
+          [
+            "me",
+            "ben",
+            "kai",
+            "cy"
+          ],
+          [
+            "me",
+            "dia",
+            "kai",
+            "cy"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      },
+      "bfs": {
+        "top5": [
+          [
+            "me",
+            "cy"
+          ],
+          [
+            "me",
+            "ben",
+            "kai",
+            "cy"
+          ],
+          [
+            "me",
+            "dia",
+            "kai",
+            "cy"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      }
+    },
+    {
+      "kind": "person",
+      "target": "dia",
+      "expected": [
+        {
+          "nodes": [
+            "me",
+            "dia"
+          ],
+          "grade": 2
+        }
+      ],
+      "weighted": {
+        "top5": [
+          [
+            "me",
+            "dia"
+          ],
+          [
+            "me",
+            "fox",
+            "dia"
+          ],
+          [
+            "me",
+            "ada",
+            "iris",
+            "dia"
+          ],
+          [
+            "me",
+            "ben",
+            "lio",
+            "dia"
+          ],
+          [
+            "me",
+            "ben",
+            "kai",
+            "dia"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      },
+      "bfs": {
+        "top5": [
+          [
+            "me",
+            "dia"
+          ],
+          [
+            "me",
+            "fox",
+            "dia"
+          ],
+          [
+            "me",
+            "ada",
+            "iris",
+            "dia"
+          ],
+          [
+            "me",
+            "ben",
+            "kai",
+            "dia"
+          ],
+          [
+            "me",
+            "ben",
+            "lio",
+            "dia"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      }
+    },
+    {
+      "kind": "person",
+      "target": "eli",
+      "expected": [
+        {
+          "nodes": [
+            "me",
+            "eli"
+          ],
+          "grade": 1
+        }
+      ],
+      "weighted": {
+        "top5": [
+          [
+            "me",
+            "eli"
+          ],
+          [
+            "me",
+            "fox",
+            "june",
+            "eli"
+          ],
+          [
+            "me",
+            "ben",
+            "june",
+            "eli"
+          ],
+          [
+            "me",
+            "ada",
+            "mara",
+            "eli"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      },
+      "bfs": {
+        "top5": [
+          [
+            "me",
+            "eli"
+          ],
+          [
+            "me",
+            "ada",
+            "mara",
+            "eli"
+          ],
+          [
+            "me",
+            "ben",
+            "june",
+            "eli"
+          ],
+          [
+            "me",
+            "fox",
+            "june",
+            "eli"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      }
+    },
+    {
+      "kind": "person",
+      "target": "fox",
+      "expected": [
+        {
+          "nodes": [
+            "me",
+            "dia",
+            "fox"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "fox"
+          ],
+          "grade": 1
+        }
+      ],
+      "weighted": {
+        "top5": [
+          [
+            "me",
+            "fox"
+          ],
+          [
+            "me",
+            "dia",
+            "fox"
+          ],
+          [
+            "me",
+            "eli",
+            "june",
+            "fox"
+          ],
+          [
+            "me",
+            "ben",
+            "june",
+            "fox"
+          ],
+          [
+            "me",
+            "ada",
+            "nico",
+            "fox"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 1.0,
+          "Precision@3": 0.6666666666666666,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      },
+      "bfs": {
+        "top5": [
+          [
+            "me",
+            "fox"
+          ],
+          [
+            "me",
+            "dia",
+            "fox"
+          ],
+          [
+            "me",
+            "ada",
+            "nico",
+            "fox"
+          ],
+          [
+            "me",
+            "ben",
+            "june",
+            "fox"
+          ],
+          [
+            "me",
+            "eli",
+            "june",
+            "fox"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 1.0,
+          "Precision@3": 0.6666666666666666,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      }
+    },
+    {
+      "kind": "person",
+      "target": "iris",
+      "expected": [
+        {
+          "nodes": [
+            "me",
+            "ada",
+            "iris"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "dia",
+            "iris"
+          ],
+          "grade": 2
+        }
+      ],
+      "weighted": {
+        "top5": [
+          [
+            "me",
+            "dia",
+            "iris"
+          ],
+          [
+            "me",
+            "fox",
+            "dia",
+            "iris"
+          ],
+          [
+            "me",
+            "eli",
+            "otto",
+            "iris"
+          ],
+          [
+            "me",
+            "ada",
+            "iris"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 0.944847956559586,
+          "Precision@3": 0.3333333333333333,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      },
+      "bfs": {
+        "top5": [
+          [
+            "me",
+            "ada",
+            "iris"
+          ],
+          [
+            "me",
+            "dia",
+            "iris"
+          ],
+          [
+            "me",
+            "eli",
+            "otto",
+            "iris"
+          ],
+          [
+            "me",
+            "fox",
+            "dia",
+            "iris"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 0.7967075809905066,
+          "Precision@3": 0.6666666666666666,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      }
+    },
+    {
+      "kind": "person",
+      "target": "june",
+      "expected": [
+        {
+          "nodes": [
+            "me",
+            "ben",
+            "june"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "dia",
+            "fox",
+            "june"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "eli",
+            "june"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "fox",
+            "june"
+          ],
+          "grade": 1
+        }
+      ],
+      "weighted": {
+        "top5": [
+          [
+            "me",
+            "fox",
+            "june"
+          ],
+          [
+            "me",
+            "eli",
+            "june"
+          ],
+          [
+            "me",
+            "ben",
+            "june"
+          ],
+          [
+            "me",
+            "dia",
+            "fox",
+            "june"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 1.0,
+          "Precision@3": 1.0,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      },
+      "bfs": {
+        "top5": [
+          [
+            "me",
+            "ben",
+            "june"
+          ],
+          [
+            "me",
+            "eli",
+            "june"
+          ],
+          [
+            "me",
+            "fox",
+            "june"
+          ],
+          [
+            "me",
+            "dia",
+            "fox",
+            "june"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 1.0,
+          "Precision@3": 1.0,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      }
+    },
+    {
+      "kind": "person",
+      "target": "kai",
+      "expected": [
+        {
+          "nodes": [
+            "me",
+            "ben",
+            "kai"
+          ],
+          "grade": 2
+        },
+        {
+          "nodes": [
+            "me",
+            "cy",
+            "kai"
+          ],
+          "grade": 1
+        }
+      ],
+      "weighted": {
+        "top5": [
+          [
+            "me",
+            "ben",
+            "kai"
+          ],
+          [
+            "me",
+            "dia",
+            "kai"
+          ],
+          [
+            "me",
+            "fox",
+            "dia",
+            "kai"
+          ],
+          [
+            "me",
+            "cy",
+            "kai"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 0.944847956559586,
+          "Precision@3": 0.3333333333333333,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      },
+      "bfs": {
+        "top5": [
+          [
+            "me",
+            "ben",
+            "kai"
+          ],
+          [
+            "me",
+            "cy",
+            "kai"
+          ],
+          [
+            "me",
+            "dia",
+            "kai"
+          ],
+          [
+            "me",
+            "fox",
+            "dia",
+            "kai"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 1.0,
+          "Precision@3": 0.6666666666666666,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      }
+    },
+    {
+      "kind": "person",
+      "target": "lio",
+      "expected": [
+        {
+          "nodes": [
+            "me",
+            "ben",
+            "lio"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "dia",
+            "lio"
+          ],
+          "grade": 1
+        }
+      ],
+      "weighted": {
+        "top5": [
+          [
+            "me",
+            "dia",
+            "lio"
+          ],
+          [
+            "me",
+            "fox",
+            "dia",
+            "lio"
+          ],
+          [
+            "me",
+            "ben",
+            "lio"
+          ],
+          [
+            "me",
+            "cy",
+            "pax",
+            "lio"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 0.9197207891481876,
+          "Precision@3": 0.6666666666666666,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      },
+      "bfs": {
+        "top5": [
+          [
+            "me",
+            "ben",
+            "lio"
+          ],
+          [
+            "me",
+            "dia",
+            "lio"
+          ],
+          [
+            "me",
+            "cy",
+            "pax",
+            "lio"
+          ],
+          [
+            "me",
+            "fox",
+            "dia",
+            "lio"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 1.0,
+          "Precision@3": 0.6666666666666666,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      }
+    },
+    {
+      "kind": "person",
+      "target": "mara",
+      "expected": [
+        {
+          "nodes": [
+            "me",
+            "ada",
+            "mara"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "eli",
+            "mara"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "fox",
+            "nico",
+            "mara"
+          ],
+          "grade": 1
+        }
+      ],
+      "weighted": {
+        "top5": [
+          [
+            "me",
+            "eli",
+            "mara"
+          ],
+          [
+            "me",
+            "fox",
+            "nico",
+            "mara"
+          ],
+          [
+            "me",
+            "ada",
+            "mara"
+          ],
+          [
+            "me",
+            "ada",
+            "nico",
+            "mara"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 1.0,
+          "Precision@3": 1.0,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      },
+      "bfs": {
+        "top5": [
+          [
+            "me",
+            "ada",
+            "mara"
+          ],
+          [
+            "me",
+            "eli",
+            "mara"
+          ],
+          [
+            "me",
+            "ada",
+            "nico",
+            "mara"
+          ],
+          [
+            "me",
+            "fox",
+            "nico",
+            "mara"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 0.9674679834891693,
+          "Precision@3": 0.6666666666666666,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      }
+    },
+    {
+      "kind": "person",
+      "target": "nico",
+      "expected": [
+        {
+          "nodes": [
+            "me",
+            "dia",
+            "fox",
+            "nico"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "fox",
+            "nico"
+          ],
+          "grade": 1
+        }
+      ],
+      "weighted": {
+        "top5": [
+          [
+            "me",
+            "fox",
+            "nico"
+          ],
+          [
+            "me",
+            "dia",
+            "fox",
+            "nico"
+          ],
+          [
+            "me",
+            "eli",
+            "mara",
+            "nico"
+          ],
+          [
+            "me",
+            "ada",
+            "mara",
+            "nico"
+          ],
+          [
+            "me",
+            "ada",
+            "nico"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 1.0,
+          "Precision@3": 0.6666666666666666,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      },
+      "bfs": {
+        "top5": [
+          [
+            "me",
+            "ada",
+            "nico"
+          ],
+          [
+            "me",
+            "fox",
+            "nico"
+          ],
+          [
+            "me",
+            "ada",
+            "mara",
+            "nico"
+          ],
+          [
+            "me",
+            "dia",
+            "fox",
+            "nico"
+          ],
+          [
+            "me",
+            "eli",
+            "mara",
+            "nico"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 0.6509209298071326,
+          "Precision@3": 0.3333333333333333,
+          "MRR@5": 0.5,
+          "Recall@5": 1.0
+        }
+      }
+    },
+    {
+      "kind": "person",
+      "target": "otto",
+      "expected": [
+        {
+          "nodes": [
+            "me",
+            "ada",
+            "iris",
+            "otto"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "dia",
+            "iris",
+            "otto"
+          ],
+          "grade": 2
+        },
+        {
+          "nodes": [
+            "me",
+            "eli",
+            "otto"
+          ],
+          "grade": 1
+        }
+      ],
+      "weighted": {
+        "top5": [
+          [
+            "me",
+            "eli",
+            "otto"
+          ],
+          [
+            "me",
+            "dia",
+            "iris",
+            "otto"
+          ],
+          [
+            "me",
+            "cy",
+            "pax",
+            "otto"
+          ],
+          [
+            "me",
+            "ada",
+            "iris",
+            "otto"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 0.804532155482531,
+          "Precision@3": 0.6666666666666666,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      },
+      "bfs": {
+        "top5": [
+          [
+            "me",
+            "eli",
+            "otto"
+          ],
+          [
+            "me",
+            "ada",
+            "iris",
+            "otto"
+          ],
+          [
+            "me",
+            "cy",
+            "pax",
+            "otto"
+          ],
+          [
+            "me",
+            "dia",
+            "iris",
+            "otto"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 0.7075790686744426,
+          "Precision@3": 0.6666666666666666,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      }
+    },
+    {
+      "kind": "person",
+      "target": "pax",
+      "expected": [
+        {
+          "nodes": [
+            "me",
+            "ben",
+            "lio",
+            "pax"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "cy",
+            "pax"
+          ],
+          "grade": 2
+        },
+        {
+          "nodes": [
+            "me",
+            "dia",
+            "lio",
+            "pax"
+          ],
+          "grade": 1
+        }
+      ],
+      "weighted": {
+        "top5": [
+          [
+            "me",
+            "dia",
+            "lio",
+            "pax"
+          ],
+          [
+            "me",
+            "cy",
+            "pax"
+          ],
+          [
+            "me",
+            "eli",
+            "otto",
+            "pax"
+          ],
+          [
+            "me",
+            "ben",
+            "lio",
+            "pax"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 0.804532155482531,
+          "Precision@3": 0.6666666666666666,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      },
+      "bfs": {
+        "top5": [
+          [
+            "me",
+            "cy",
+            "pax"
+          ],
+          [
+            "me",
+            "ben",
+            "lio",
+            "pax"
+          ],
+          [
+            "me",
+            "dia",
+            "lio",
+            "pax"
+          ],
+          [
+            "me",
+            "eli",
+            "otto",
+            "pax"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 1.0,
+          "Precision@3": 1.0,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      }
+    },
+    {
+      "kind": "person",
+      "target": "uma",
+      "expected": [],
+      "weighted": {
+        "top5": [],
+        "metrics": null
+      },
+      "bfs": {
+        "top5": [],
+        "metrics": null
+      }
+    },
+    {
+      "kind": "person",
+      "target": "void",
+      "expected": [],
+      "weighted": {
+        "top5": [],
+        "metrics": null
+      },
+      "bfs": {
+        "top5": [],
+        "metrics": null
+      }
+    },
+    {
+      "kind": "person",
+      "target": "absent",
+      "expected": [],
+      "weighted": {
+        "top5": [],
+        "metrics": null
+      },
+      "bfs": {
+        "top5": [],
+        "metrics": null
+      }
+    },
+    {
+      "kind": "company",
+      "target": "Arbor Labs",
+      "expected": [
+        {
+          "nodes": [
+            "me",
+            "ada",
+            "iris",
+            "target:company"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "ada",
+            "target:company"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "ben",
+            "target:company"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "dia",
+            "iris",
+            "target:company"
+          ],
+          "grade": 2
+        }
+      ],
+      "weighted": {
+        "top5": [
+          [
+            "me",
+            "dia",
+            "iris",
+            "target:company"
+          ],
+          [
+            "me",
+            "ada",
+            "target:company"
+          ],
+          [
+            "me",
+            "dia",
+            "iris",
+            "ada",
+            "target:company"
+          ],
+          [
+            "me",
+            "fox",
+            "dia",
+            "iris",
+            "target:company"
+          ],
+          [
+            "me",
+            "ben",
+            "target:company"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 0.8807824012671632,
+          "Precision@3": 0.6666666666666666,
+          "MRR@5": 1.0,
+          "Recall@5": 0.75
+        }
+      },
+      "bfs": {
+        "top5": [
+          [
+            "me",
+            "ada",
+            "target:company"
+          ],
+          [
+            "me",
+            "ben",
+            "target:company"
+          ],
+          [
+            "me",
+            "ada",
+            "iris",
+            "target:company"
+          ],
+          [
+            "me",
+            "dia",
+            "iris",
+            "target:company"
+          ],
+          [
+            "me",
+            "cy",
+            "kai",
+            "ben",
+            "target:company"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 0.7503846658256149,
+          "Precision@3": 1.0,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      }
+    },
+    {
+      "kind": "company",
+      "target": "Beacon",
+      "expected": [
+        {
+          "nodes": [
+            "me",
+            "ben",
+            "june",
+            "target:company"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "ben",
+            "target:company"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "dia",
+            "fox",
+            "june",
+            "target:company"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "eli",
+            "june",
+            "target:company"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "fox",
+            "june",
+            "target:company"
+          ],
+          "grade": 1
+        }
+      ],
+      "weighted": {
+        "top5": [
+          [
+            "me",
+            "ben",
+            "target:company"
+          ],
+          [
+            "me",
+            "fox",
+            "june",
+            "target:company"
+          ],
+          [
+            "me",
+            "eli",
+            "june",
+            "target:company"
+          ],
+          [
+            "me",
+            "ben",
+            "june",
+            "target:company"
+          ],
+          [
+            "me",
+            "dia",
+            "fox",
+            "june",
+            "target:company"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 1.0,
+          "Precision@3": 1.0,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      },
+      "bfs": {
+        "top5": [
+          [
+            "me",
+            "ben",
+            "target:company"
+          ],
+          [
+            "me",
+            "ben",
+            "june",
+            "target:company"
+          ],
+          [
+            "me",
+            "eli",
+            "june",
+            "target:company"
+          ],
+          [
+            "me",
+            "fox",
+            "june",
+            "target:company"
+          ],
+          [
+            "me",
+            "cy",
+            "kai",
+            "ben",
+            "target:company"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 0.8687949224876582,
+          "Precision@3": 1.0,
+          "MRR@5": 1.0,
+          "Recall@5": 0.8
+        }
+      }
+    },
+    {
+      "kind": "company",
+      "target": "Cinder",
+      "expected": [
+        {
+          "nodes": [
+            "me",
+            "ben",
+            "kai",
+            "target:company"
+          ],
+          "grade": 2
+        },
+        {
+          "nodes": [
+            "me",
+            "cy",
+            "kai",
+            "target:company"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "cy",
+            "target:company"
+          ],
+          "grade": 1
+        }
+      ],
+      "weighted": {
+        "top5": [
+          [
+            "me",
+            "cy",
+            "target:company"
+          ],
+          [
+            "me",
+            "ben",
+            "kai",
+            "target:company"
+          ],
+          [
+            "me",
+            "dia",
+            "kai",
+            "target:company"
+          ],
+          [
+            "me",
+            "fox",
+            "dia",
+            "kai",
+            "target:company"
+          ],
+          [
+            "me",
+            "cy",
+            "kai",
+            "target:company"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 0.7939234660462212,
+          "Precision@3": 0.6666666666666666,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      },
+      "bfs": {
+        "top5": [
+          [
+            "me",
+            "cy",
+            "target:company"
+          ],
+          [
+            "me",
+            "ben",
+            "kai",
+            "target:company"
+          ],
+          [
+            "me",
+            "cy",
+            "kai",
+            "target:company"
+          ],
+          [
+            "me",
+            "dia",
+            "kai",
+            "target:company"
+          ],
+          [
+            "me",
+            "ben",
+            "kai",
+            "cy",
+            "target:company"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 0.8213137146137828,
+          "Precision@3": 1.0,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      }
+    },
+    {
+      "kind": "company",
+      "target": "Delta",
+      "expected": [
+        {
+          "nodes": [
+            "me",
+            "ben",
+            "lio",
+            "target:company"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "dia",
+            "lio",
+            "target:company"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "dia",
+            "target:company"
+          ],
+          "grade": 1
+        }
+      ],
+      "weighted": {
+        "top5": [
+          [
+            "me",
+            "dia",
+            "target:company"
+          ],
+          [
+            "me",
+            "dia",
+            "lio",
+            "target:company"
+          ],
+          [
+            "me",
+            "fox",
+            "dia",
+            "target:company"
+          ],
+          [
+            "me",
+            "fox",
+            "dia",
+            "lio",
+            "target:company"
+          ],
+          [
+            "me",
+            "ben",
+            "lio",
+            "target:company"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 0.9469024295259745,
+          "Precision@3": 0.6666666666666666,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      },
+      "bfs": {
+        "top5": [
+          [
+            "me",
+            "dia",
+            "target:company"
+          ],
+          [
+            "me",
+            "ben",
+            "lio",
+            "target:company"
+          ],
+          [
+            "me",
+            "dia",
+            "lio",
+            "target:company"
+          ],
+          [
+            "me",
+            "fox",
+            "dia",
+            "target:company"
+          ],
+          [
+            "me",
+            "ada",
+            "iris",
+            "dia",
+            "target:company"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 1.0,
+          "Precision@3": 1.0,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      }
+    },
+    {
+      "kind": "company",
+      "target": "Ember",
+      "expected": [
+        {
+          "nodes": [
+            "me",
+            "ada",
+            "mara",
+            "target:company"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "eli",
+            "mara",
+            "target:company"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "eli",
+            "target:company"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "fox",
+            "nico",
+            "mara",
+            "target:company"
+          ],
+          "grade": 1
+        }
+      ],
+      "weighted": {
+        "top5": [
+          [
+            "me",
+            "eli",
+            "target:company"
+          ],
+          [
+            "me",
+            "eli",
+            "mara",
+            "target:company"
+          ],
+          [
+            "me",
+            "fox",
+            "june",
+            "eli",
+            "target:company"
+          ],
+          [
+            "me",
+            "fox",
+            "nico",
+            "mara",
+            "target:company"
+          ],
+          [
+            "me",
+            "ada",
+            "mara",
+            "target:company"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 0.9558295932317544,
+          "Precision@3": 0.6666666666666666,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      },
+      "bfs": {
+        "top5": [
+          [
+            "me",
+            "eli",
+            "target:company"
+          ],
+          [
+            "me",
+            "ada",
+            "mara",
+            "target:company"
+          ],
+          [
+            "me",
+            "eli",
+            "mara",
+            "target:company"
+          ],
+          [
+            "me",
+            "ada",
+            "mara",
+            "eli",
+            "target:company"
+          ],
+          [
+            "me",
+            "ada",
+            "nico",
+            "mara",
+            "target:company"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 0.8318724637288826,
+          "Precision@3": 1.0,
+          "MRR@5": 1.0,
+          "Recall@5": 0.75
+        }
+      }
+    },
+    {
+      "kind": "company",
+      "target": "Fjord",
+      "expected": [
+        {
+          "nodes": [
+            "me",
+            "dia",
+            "fox",
+            "nico",
+            "target:company"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "dia",
+            "fox",
+            "target:company"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "fox",
+            "nico",
+            "target:company"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "fox",
+            "target:company"
+          ],
+          "grade": 1
+        }
+      ],
+      "weighted": {
+        "top5": [
+          [
+            "me",
+            "fox",
+            "target:company"
+          ],
+          [
+            "me",
+            "dia",
+            "fox",
+            "target:company"
+          ],
+          [
+            "me",
+            "fox",
+            "nico",
+            "target:company"
+          ],
+          [
+            "me",
+            "dia",
+            "fox",
+            "nico",
+            "target:company"
+          ],
+          [
+            "me",
+            "eli",
+            "june",
+            "fox",
+            "target:company"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 1.0,
+          "Precision@3": 1.0,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0
+        }
+      },
+      "bfs": {
+        "top5": [
+          [
+            "me",
+            "fox",
+            "target:company"
+          ],
+          [
+            "me",
+            "ada",
+            "nico",
+            "target:company"
+          ],
+          [
+            "me",
+            "dia",
+            "fox",
+            "target:company"
+          ],
+          [
+            "me",
+            "fox",
+            "nico",
+            "target:company"
+          ],
+          [
+            "me",
+            "ada",
+            "mara",
+            "nico",
+            "target:company"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 0.75369761125927,
+          "Precision@3": 0.6666666666666666,
+          "MRR@5": 1.0,
+          "Recall@5": 0.75
+        }
+      }
+    },
+    {
+      "kind": "company",
+      "target": "Grove",
+      "expected": [
+        {
+          "nodes": [
+            "me",
+            "ada",
+            "iris",
+            "otto",
+            "target:company"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "ben",
+            "lio",
+            "pax",
+            "target:company"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "cy",
+            "pax",
+            "target:company"
+          ],
+          "grade": 2
+        },
+        {
+          "nodes": [
+            "me",
+            "dia",
+            "iris",
+            "otto",
+            "target:company"
+          ],
+          "grade": 2
+        },
+        {
+          "nodes": [
+            "me",
+            "dia",
+            "lio",
+            "pax",
+            "target:company"
+          ],
+          "grade": 1
+        },
+        {
+          "nodes": [
+            "me",
+            "eli",
+            "otto",
+            "target:company"
+          ],
+          "grade": 1
+        }
+      ],
+      "weighted": {
+        "top5": [
+          [
+            "me",
+            "eli",
+            "otto",
+            "target:company"
+          ],
+          [
+            "me",
+            "dia",
+            "iris",
+            "otto",
+            "target:company"
+          ],
+          [
+            "me",
+            "dia",
+            "lio",
+            "pax",
+            "target:company"
+          ],
+          [
+            "me",
+            "cy",
+            "pax",
+            "target:company"
+          ],
+          [
+            "me",
+            "eli",
+            "otto",
+            "pax",
+            "target:company"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 0.7543604792360173,
+          "Precision@3": 1.0,
+          "MRR@5": 1.0,
+          "Recall@5": 0.6666666666666666
+        }
+      },
+      "bfs": {
+        "top5": [
+          [
+            "me",
+            "cy",
+            "pax",
+            "target:company"
+          ],
+          [
+            "me",
+            "eli",
+            "otto",
+            "target:company"
+          ],
+          [
+            "me",
+            "ada",
+            "iris",
+            "otto",
+            "target:company"
+          ],
+          [
+            "me",
+            "ben",
+            "lio",
+            "pax",
+            "target:company"
+          ],
+          [
+            "me",
+            "cy",
+            "pax",
+            "otto",
+            "target:company"
+          ]
+        ],
+        "metrics": {
+          "nDCG@5": 0.7345204950565553,
+          "Precision@3": 1.0,
+          "MRR@5": 1.0,
+          "Recall@5": 0.6666666666666666
+        }
+      }
+    },
+    {
+      "kind": "company",
+      "target": "Remote",
+      "expected": [],
+      "weighted": {
+        "top5": [],
+        "metrics": null
+      },
+      "bfs": {
+        "top5": [],
+        "metrics": null
+      }
+    },
+    {
+      "kind": "company",
+      "target": "Missing Firm",
+      "expected": [],
+      "weighted": {
+        "top5": [],
+        "metrics": null
+      },
+      "bfs": {
+        "top5": [],
+        "metrics": null
+      }
+    }
+  ]
+}

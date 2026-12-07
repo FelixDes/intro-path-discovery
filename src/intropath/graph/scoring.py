@@ -71,13 +71,9 @@ def shared_board(org: str, overlap_months: int) -> Signal:
     return Signal(
         type=SignalType.SHARED_BOARD,
         weight=round(weight, 3),
-        evidence=(
-            f"served together on the board of {org} "
-            f"({overlap_months} months overlap)"
-        ),
+        evidence=(f"served together on the board of {org} ({overlap_months} months overlap)"),
         source=PROFILE,
     )
-
 
 
 def coauthor(

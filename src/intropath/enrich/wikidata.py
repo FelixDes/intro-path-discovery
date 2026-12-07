@@ -17,8 +17,7 @@ from urllib.request import Request, urlopen
 
 WIKIDATA_QUERY_URL = "https://query.wikidata.org/sparql"
 USER_AGENT = (
-    "IntroPathDiscovery/0.1 "
-    "(educational project; https://github.com/FelixDes/intro-path-discovery)"
+    "IntroPathDiscovery/0.1 (educational project; https://github.com/FelixDes/intro-path-discovery)"
 )
 
 
