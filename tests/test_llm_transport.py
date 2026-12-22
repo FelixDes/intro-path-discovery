@@ -1,9 +1,12 @@
 """Run extraction and explanation through the SDK with an in-process HTTP transport."""
 
+import errno
 import json
+from pathlib import Path
 
 import httpx2
 from openai import OpenAI
+from pydantic import BaseModel
 
 from intropath.config import Settings
 from intropath.enrich.profile_extract import extract_profile
@@ -67,7 +70,12 @@ def test_mock_http_extract_retry_explain_and_private_trace(
         assert requests[1]["messages"][-2]["content"] == "invalid JSON sentinel-private"
         records = [json.loads(line) for line in trace.read_text().splitlines()]
         assert len(records) == 3
-        assert all(set(r) == {"ts", "task", "model", "latency_s", "usage"} for r in records)
+        assert all(
+            set(r) == {"ts", "task", "model", "status", "attempt", "latency_s", "usage"}
+            for r in records
+        )
+        assert [r["attempt"] for r in records] == [1, 2, 1]
+        assert [r["status"] for r in records] == ["validation_error", "ok", "ok"]
         for private in (
             "sentinel-private",
             "Demo Contact",
@@ -76,3 +84,140 @@ def test_mock_http_extract_retry_explain_and_private_trace(
             "test-key",
         ):
             assert private not in trace.read_text() + caplog.text
+
+
+def test_empty_trace_file_env_disables_file_trace():
+    for value in ("", "   ", "none", "OFF", "false"):
+        assert Settings(llm_trace_file=value).llm_trace_file is None
+
+
+def test_trace_write_oserror_does_not_fail_llm_call(monkeypatch, tmp_path, caplog):
+    class _Reply(BaseModel):
+        value: str
+
+    def respond(_request):
+        return httpx2.Response(
+            200,
+            json={
+                "id": "test",
+                "object": "chat.completion",
+                "created": 0,
+                "model": "offline-test",
+                "choices": [
+                    {
+                        "index": 0,
+                        "finish_reason": "stop",
+                        "message": {"role": "assistant", "content": '{"value":"ok"}'},
+                    }
+                ],
+            },
+        )
+
+    def fail_open(self, *args, **kwargs):
+        raise OSError(errno.ENOSPC, "No space left on device")
+
+    monkeypatch.setattr(Path, "open", fail_open)
+    with httpx2.Client(transport=httpx2.MockTransport(respond)) as http:
+        monkeypatch.setattr(client, "OpenAI", lambda **kwargs: OpenAI(http_client=http, **kwargs))
+        llm = client.LLMClient(
+            Settings(
+                llm_base_url="https://test.invalid/v1",
+                llm_api_key="test-key",
+                llm_model="offline-test",
+                llm_trace_file=tmp_path / "trace.jsonl",
+            )
+        )
+        res = llm.structured("sys", "user", _Reply, task="resolve_orgs")
+        assert res.value == "ok"
+        assert "llm trace write failed" in caplog.text
+
+
+def test_llm_errors_and_empty_choices_raise_llm_error(monkeypatch, tmp_path):
+    import pytest
+    from openai import APIConnectionError
+
+    class _Reply(BaseModel):
+        value: str
+
+    trace = tmp_path / "trace.jsonl"
+    answers = iter(["bad", "still-bad"])
+
+    def bad_json(_request):
+        return httpx2.Response(
+            200,
+            json={
+                "id": "t",
+                "object": "chat.completion",
+                "created": 0,
+                "model": "offline",
+                "choices": [
+                    {
+                        "index": 0,
+                        "finish_reason": "stop",
+                        "message": {"role": "assistant", "content": next(answers)},
+                    }
+                ],
+            },
+        )
+
+    with httpx2.Client(transport=httpx2.MockTransport(bad_json)) as http:
+        monkeypatch.setattr(client, "OpenAI", lambda **kwargs: OpenAI(http_client=http, **kwargs))
+        llm = client.LLMClient(
+            Settings(
+                llm_base_url="https://test.invalid/v1",
+                llm_api_key="k",
+                llm_model="offline",
+                llm_trace_file=trace,
+            )
+        )
+        with pytest.raises(client.LLMError):
+            llm.structured("s", "u", _Reply, task="t_bad_json")
+
+    def empty_choices(_request):
+        return httpx2.Response(
+            200,
+            json={
+                "id": "t",
+                "object": "chat.completion",
+                "created": 0,
+                "model": "offline",
+                "choices": [],
+            },
+        )
+
+    with httpx2.Client(transport=httpx2.MockTransport(empty_choices)) as http:
+        monkeypatch.setattr(client, "OpenAI", lambda **kwargs: OpenAI(http_client=http, **kwargs))
+        llm = client.LLMClient(
+            Settings(
+                llm_base_url="https://test.invalid/v1",
+                llm_api_key="k",
+                llm_model="offline",
+                llm_trace_file=trace,
+            )
+        )
+        with pytest.raises(client.LLMError, match="пустой"):
+            llm.structured("s", "u", _Reply, task="t_empty")
+
+    def conn_err(request):
+        raise APIConnectionError(request=request)
+
+    with httpx2.Client(transport=httpx2.MockTransport(conn_err)) as http:
+        monkeypatch.setattr(client, "OpenAI", lambda **kwargs: OpenAI(http_client=http, **kwargs))
+        llm = client.LLMClient(
+            Settings(
+                llm_base_url="https://test.invalid/v1",
+                llm_api_key="k",
+                llm_model="offline",
+                llm_trace_file=trace,
+            )
+        )
+        with pytest.raises(client.LLMError):
+            llm.structured("s", "u", _Reply, task="t_conn")
+
+    records = [json.loads(line) for line in trace.read_text().splitlines()]
+    assert [r["status"] for r in records] == [
+        "validation_error",
+        "validation_error",
+        "error",
+        "error",
+    ]

@@ -1,0 +1,85 @@
+{
+  "version": "cp3-bilingual-aliases-v1",
+  "as_of": "2026-12-07",
+  "network": "network",
+  "org_aliases": {
+    "яндекс": "yandex",
+    "yandex cloud": "yandex",
+    "yandex": "yandex",
+    "университет итмо": "itmo",
+    "итмо": "itmo",
+    "itmo university": "itmo",
+    "itmo": "itmo",
+    "сбербанк": "sber",
+    "сбер": "sber",
+    "sberbank": "sber",
+    "sber": "sber",
+    "ниу вшэ": "hse",
+    "вшэ": "hse",
+    "hse university": "hse",
+    "тинькофф": "tbank",
+    "t bank": "tbank",
+    "мфти": "mipt",
+    "mipt": "mipt"
+  },
+  "offers": {
+    "me": {
+      "artem-sokolov": 2,
+      "maria-belova": 2,
+      "oleg-tarasov": 2,
+      "nina-kuznetsova": 2
+    },
+    "artem-sokolov": {
+      "dmitry-volkov": 2,
+      "sergey-lebedev": 2
+    },
+    "maria-belova": {
+      "elena-morozova": 2
+    },
+    "oleg-tarasov": {
+      "pavel-voronov": 2
+    },
+    "nina-kuznetsova": {
+      "igor-karpov": 2
+    },
+    "igor-karpov": {
+      "kate-orlova": 2
+    }
+  },
+  "company_access": {
+    "Yandex": {
+      "artem-sokolov": 1,
+      "dmitry-volkov": 2,
+      "sergey-lebedev": 2
+    },
+    "Sber": {
+      "maria-belova": 1,
+      "elena-morozova": 2
+    },
+    "T-Bank": {
+      "oleg-tarasov": 1,
+      "pavel-voronov": 2
+    },
+    "VK": {
+      "igor-karpov": 2,
+      "kate-orlova": 2
+    },
+    "MissingRU": {}
+  },
+  "people": [
+    "dmitry-volkov",
+    "sergey-lebedev",
+    "elena-morozova",
+    "pavel-voronov",
+    "igor-karpov",
+    "kate-orlova",
+    "unknown-ru"
+  ],
+  "companies": [
+    "Yandex",
+    "Sber",
+    "T-Bank",
+    "VK",
+    "MissingRU"
+  ]
+}

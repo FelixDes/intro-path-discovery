@@ -33,10 +33,19 @@ def test_empty_graph_and_invalid_k(sample_network):
 
 def test_evaluation_matches_saved_synthetic_results():
     result = json.loads(json.dumps(evaluate(EVAL)))
-    assert result == json.loads((EVAL / "results.json").read_text())
+    saved = json.loads((EVAL / "results.json").read_text())
+    assert result["details"] == saved["details"]
     assert result["queries"] == 26 and result["ranked_queries"] == 21
-    for name in ("bfs", "weighted"):
+    for name in ("bfs", "weighted", "weighted_raw"):
+        for key in ("nDCG@5", "Precision@3", "MRR@5", "Recall@5", "correct_empty"):
+            assert result["summary"][name][key] == saved["summary"][name][key]
         assert result["summary"][name]["correct_empty"] == result["empty_queries"] == 5
+        assert result["summary"][name]["avg_ms"] >= 0.0
     iris = next(row for row in result["details"] if row["target"] == "iris")
     assert iris["weighted"]["top5"][0] == ["me", "dia", "iris"]
     assert iris["bfs"]["top5"][0] == ["me", "ada", "iris"]
+    assert (
+        result["summary"]["weighted"]["Precision@3"]
+        > result["summary"]["weighted_raw"]["Precision@3"]
+    )
+    assert result["summary"]["weighted"]["nDCG@5"] > result["summary"]["bfs"]["nDCG@5"]

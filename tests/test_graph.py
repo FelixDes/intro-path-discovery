@@ -168,3 +168,87 @@ def test_demo_new_signals_survive_profile_merge(
 
     assert SignalType.SHARED_BOARD in board_types
     assert SignalType.COAUTHOR in coauthor_types
+
+
+def test_classmate_edges_deduplicate_multiple_degrees():
+    from intropath.models import Education
+
+    people = [
+        Person(
+            id="a",
+            name="A",
+            education=[
+                Education(school="ITMO University", degree="BSc", start_year=2014, end_year=2018),
+                Education(school="ITMO University", degree="MSc", start_year=2018, end_year=2020),
+            ],
+        ),
+        Person(
+            id="b",
+            name="B",
+            education=[
+                Education(school="ITMO University", degree="BSc", start_year=2015, end_year=2019),
+                Education(school="ITMO University", degree="MSc", start_year=2019, end_year=2021),
+            ],
+        ),
+    ]
+    graph = build_graph(people, [], as_of=date(2026, 1, 1))
+    signals = graph["a"]["b"]["signals"]
+    assert len(signals) == 1
+    assert signals[0].type == SignalType.SHARED_SCHOOL
+    assert "3 years overlap" in signals[0].evidence
+
+
+def test_oversized_org_group_is_skipped_without_quadratic_blowup(monkeypatch):
+    from intropath.graph import build as graph_build
+
+    monkeypatch.setattr(graph_build, "MAX_GROUP_SIZE", 5)
+    people = [
+        Person(
+            id=f"p{i}",
+            name=f"Person {i}",
+            positions=[Position(org="MegaCorp", title="Eng", start=date(2022, 1, 1))],
+        )
+        for i in range(6)
+    ]
+    graph = build_graph(people, [], as_of=date(2026, 1, 1))
+    assert graph.number_of_edges() == 0
+
+
+def test_parse_profiles_rejects_reserved_and_whitespace_ids():
+    import pytest
+
+    from intropath.service import parse_profiles
+
+    assert len(parse_profiles('[{"id": "me", "name": "Owner"}]')) == 1
+    with pytest.raises(ValueError):
+        parse_profiles('[{"id": "target:company", "name": "Evil"}]')
+    with pytest.raises(ValueError):
+        parse_profiles('[{"id": "bad id", "name": "Space"}]')
+
+
+def test_network_from_export_reads_profiles_with_utf8_bom(tmp_path):
+    from intropath.service import Network
+
+    (tmp_path / "Connections.csv").write_text(
+        "First Name,Last Name,URL\nJane,Doe,https://www.linkedin.com/in/jane-doe\n",
+        encoding="utf-8",
+    )
+    profiles = tmp_path / "profiles.json"
+    profiles.write_text(
+        '[{"id": "jane-doe", "name": "Jane Doe", "positions": [{"org": "Acme"}]}]',
+        encoding="utf-8-sig",
+    )
+    net = Network.from_export(tmp_path, profiles_file=profiles, as_of=date(2026, 1, 1))
+    assert "Acme" in net.companies()
+
+
+def test_ratelimit_registry_prunes_idle_entries():
+    from intropath import ratelimit
+
+    ratelimit.reset_all()
+    try:
+        for i in range(300):
+            ratelimit.get_limiter(f"auth_fail:s{i}", 5, 60.0)
+        assert len(ratelimit._LIMITERS) < 300
+    finally:
+        ratelimit.reset_all()

@@ -92,3 +92,24 @@ def test_fetch_works_and_coauthor_signal(monkeypatch):
 
     assert signal.type == SignalType.COAUTHOR
     assert signal.source == "openalex"
+
+
+def test_fetch_works_handles_malformed_json_and_missing_fields(monkeypatch):
+    def bad_payload(_request, timeout):
+        return io.BytesIO(json.dumps({"id": "https://openalex.org/A111"}).encode())
+
+    monkeypatch.setattr(openalex, "urlopen", bad_payload)
+    with pytest.raises(openalex.OpenAlexError, match="Неожиданный формат"):
+        openalex.fetch_author_works("A111")
+
+    def bad_count(_request, timeout):
+        url = urlparse(_request.full_url)
+        if url.path == "/authors/A111":
+            return io.BytesIO(
+                json.dumps({"id": "https://openalex.org/A111", "display_name": "X"}).encode()
+            )
+        return io.BytesIO(json.dumps({"meta": {"count": "oops"}, "results": []}).encode())
+
+    monkeypatch.setattr(openalex, "urlopen", bad_count)
+    with pytest.raises(openalex.OpenAlexError, match="Неожиданный формат"):
+        openalex.fetch_author_works("A111")

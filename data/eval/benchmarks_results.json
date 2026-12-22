@@ -1,0 +1,214 @@
+{
+  "benchmarks": {
+    "cp2_v1": {
+      "version": "cp2-v1",
+      "as_of": "2026-12-07",
+      "nodes": 17,
+      "edges": 27,
+      "queries": 26,
+      "ranked_queries": 21,
+      "empty_queries": 5,
+      "summary": {
+        "weighted": {
+          "nDCG@5": 0.9320599080530801,
+          "Precision@3": 0.6825396825396826,
+          "MRR@5": 1.0,
+          "Recall@5": 0.9603174603174603,
+          "correct_empty": 5,
+          "avg_ms": 0.069,
+          "p50_ms": 0.042,
+          "p95_ms": 0.172
+        },
+        "weighted_raw": {
+          "nDCG@5": 0.9404894944066453,
+          "Precision@3": 0.6349206349206349,
+          "MRR@5": 1.0,
+          "Recall@5": 0.9722222222222222,
+          "correct_empty": 5,
+          "avg_ms": 0.055,
+          "p50_ms": 0.035,
+          "p95_ms": 0.137
+        },
+        "bfs": {
+          "nDCG@5": 0.8992028302825246,
+          "Precision@3": 0.6984126984126984,
+          "MRR@5": 0.9761904761904762,
+          "Recall@5": 0.9507936507936507,
+          "correct_empty": 5,
+          "avg_ms": 0.06,
+          "p50_ms": 0.018,
+          "p95_ms": 0.106
+        }
+      },
+      "interpretation": "Макросредние по запросам с допустимыми цепочками условного знакомства. Переносимость на реальные сети не измерялась."
+    },
+    "startup_boards": {
+      "version": "cp3-startup-boards-v1",
+      "as_of": "2026-12-07",
+      "nodes": 19,
+      "edges": 30,
+      "queries": 21,
+      "ranked_queries": 17,
+      "empty_queries": 4,
+      "summary": {
+        "weighted": {
+          "nDCG@5": 0.8040568436042586,
+          "Precision@3": 0.7058823529411764,
+          "MRR@5": 0.9411764705882353,
+          "Recall@5": 0.7760504201680672,
+          "correct_empty": 4,
+          "avg_ms": 0.067,
+          "p50_ms": 0.04,
+          "p95_ms": 0.166
+        },
+        "weighted_raw": {
+          "nDCG@5": 0.7962166782293721,
+          "Precision@3": 0.6862745098039216,
+          "MRR@5": 0.9411764705882353,
+          "Recall@5": 0.761344537815126,
+          "correct_empty": 4,
+          "avg_ms": 0.058,
+          "p50_ms": 0.036,
+          "p95_ms": 0.146
+        },
+        "bfs": {
+          "nDCG@5": 0.7567678137180534,
+          "Precision@3": 0.6470588235294118,
+          "MRR@5": 0.9019607843137255,
+          "Recall@5": 0.7444444444444445,
+          "correct_empty": 4,
+          "avg_ms": 0.048,
+          "p50_ms": 0.017,
+          "p95_ms": 0.109
+        }
+      },
+      "interpretation": "Макросредние по запросам с допустимыми цепочками условного знакомства. Переносимость на реальные сети не измерялась."
+    },
+    "bilingual_aliases_regex": {
+      "version": "cp3-bilingual-aliases-v1",
+      "as_of": "2026-12-07",
+      "nodes": 11,
+      "edges": 5,
+      "queries": 12,
+      "ranked_queries": 10,
+      "empty_queries": 2,
+      "summary": {
+        "weighted": {
+          "nDCG@5": 0.0,
+          "Precision@3": 0.0,
+          "MRR@5": 0.0,
+          "Recall@5": 0.0,
+          "correct_empty": 2,
+          "avg_ms": 0.014,
+          "p50_ms": 0.004,
+          "p95_ms": 0.033
+        },
+        "weighted_raw": {
+          "nDCG@5": 0.0,
+          "Precision@3": 0.0,
+          "MRR@5": 0.0,
+          "Recall@5": 0.0,
+          "correct_empty": 2,
+          "avg_ms": 0.013,
+          "p50_ms": 0.002,
+          "p95_ms": 0.03
+        },
+        "bfs": {
+          "nDCG@5": 0.0,
+          "Precision@3": 0.0,
+          "MRR@5": 0.0,
+          "Recall@5": 0.0,
+          "correct_empty": 2,
+          "avg_ms": 0.014,
+          "p50_ms": 0.006,
+          "p95_ms": 0.031
+        }
+      },
+      "interpretation": "Макросредние по запросам с допустимыми цепочками условного знакомства. Переносимость на реальные сети не измерялась."
+    },
+    "bilingual_aliases_resolved": {
+      "version": "cp3-bilingual-aliases-v1",
+      "as_of": "2026-12-07",
+      "nodes": 11,
+      "edges": 11,
+      "queries": 12,
+      "ranked_queries": 10,
+      "empty_queries": 2,
+      "summary": {
+        "weighted": {
+          "nDCG@5": 0.9407982364284867,
+          "Precision@3": 0.5,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0,
+          "correct_empty": 2,
+          "avg_ms": 0.046,
+          "p50_ms": 0.034,
+          "p95_ms": 0.106
+        },
+        "weighted_raw": {
+          "nDCG@5": 0.9407982364284867,
+          "Precision@3": 0.5,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0,
+          "correct_empty": 2,
+          "avg_ms": 0.031,
+          "p50_ms": 0.021,
+          "p95_ms": 0.059
+        },
+        "bfs": {
+          "nDCG@5": 0.9407982364284867,
+          "Precision@3": 0.5,
+          "MRR@5": 1.0,
+          "Recall@5": 1.0,
+          "correct_empty": 2,
+          "avg_ms": 0.023,
+          "p50_ms": 0.008,
+          "p95_ms": 0.052
+        }
+      },
+      "interpretation": "Макросредние по запросам с допустимыми цепочками условного знакомства. Переносимость на реальные сети не измерялась."
+    },
+    "large_scale_500": {
+      "version": "cp3-large-scale-500",
+      "as_of": "2026-12-07",
+      "nodes": 500,
+      "edges": 2081,
+      "queries": 30,
+      "ranked_queries": 27,
+      "empty_queries": 3,
+      "summary": {
+        "weighted": {
+          "nDCG@5": 0.8902356154201352,
+          "Precision@3": 0.8765432098765432,
+          "MRR@5": 0.9814814814814815,
+          "Recall@5": 0.297790586980638,
+          "correct_empty": 3,
+          "avg_ms": 1.119,
+          "p50_ms": 0.276,
+          "p95_ms": 3.319
+        },
+        "weighted_raw": {
+          "nDCG@5": 0.8978407185412756,
+          "Precision@3": 0.8765432098765432,
+          "MRR@5": 0.9814814814814815,
+          "Recall@5": 0.29879158798163896,
+          "correct_empty": 3,
+          "avg_ms": 1.108,
+          "p50_ms": 0.241,
+          "p95_ms": 3.214
+        },
+        "bfs": {
+          "nDCG@5": 0.6233125849065753,
+          "Precision@3": 0.6419753086419753,
+          "MRR@5": 0.8641975308641975,
+          "Recall@5": 0.2121104665550472,
+          "correct_empty": 3,
+          "avg_ms": 4.755,
+          "p50_ms": 1.103,
+          "p95_ms": 24.229
+        }
+      },
+      "interpretation": "Макросредние по запросам с допустимыми цепочками условного знакомства. Переносимость на реальные сети не измерялась."
+    }
+  }
+}

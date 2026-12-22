@@ -1,0 +1,100 @@
+[
+  {
+    "id": "artem-sokolov",
+    "name": "Artem Sokolov",
+    "headline": "ML Engineer at ООО Яндекс",
+    "positions": [
+      {"org": "ООО Яндекс", "title": "ML Engineer", "start": "2020-03-01", "end": null}
+    ],
+    "education": [
+      {"school": "Университет ИТМО", "start_year": 2015, "end_year": 2019}
+    ]
+  },
+  {
+    "id": "maria-belova",
+    "name": "Maria Belova",
+    "headline": "Data Lead at ПАО Сбербанк",
+    "positions": [
+      {"org": "ПАО Сбербанк", "title": "Data Lead", "start": "2021-01-01", "end": null}
+    ],
+    "education": [
+      {"school": "НИУ ВШЭ", "start_year": 2016, "end_year": 2020}
+    ]
+  },
+  {
+    "id": "oleg-tarasov",
+    "name": "Oleg Tarasov",
+    "headline": "Backend Lead at Тинькофф",
+    "positions": [
+      {"org": "Тинькофф", "title": "Backend Lead", "start": "2020-06-01", "end": null}
+    ]
+  },
+  {
+    "id": "nina-kuznetsova",
+    "name": "Nina Kuznetsova",
+    "headline": "Researcher at МФТИ",
+    "positions": [
+      {"org": "МФТИ", "title": "Researcher", "start": "2022-01-01", "end": null}
+    ],
+    "education": [
+      {"school": "МФТИ", "start_year": 2014, "end_year": 2018}
+    ]
+  },
+  {
+    "id": "dmitry-volkov",
+    "name": "Dmitry Volkov",
+    "headline": "Staff Engineer at Yandex Cloud",
+    "positions": [
+      {"org": "Yandex Cloud", "title": "Staff Engineer", "start": "2021-02-01", "end": null}
+    ],
+    "education": [
+      {"school": "ITMO University", "start_year": 2016, "end_year": 2020}
+    ]
+  },
+  {
+    "id": "sergey-lebedev",
+    "name": "Sergey Lebedev",
+    "headline": "Principal Architect at Yandex",
+    "positions": [
+      {"org": "Yandex", "title": "Principal Architect", "start": "2019-09-01", "end": null}
+    ]
+  },
+  {
+    "id": "elena-morozova",
+    "name": "Elena Morozova",
+    "headline": "ML Ops Lead at Sber",
+    "positions": [
+      {"org": "Sber", "title": "ML Ops Lead", "start": "2021-05-01", "end": null}
+    ],
+    "education": [
+      {"school": "HSE University", "start_year": 2017, "end_year": 2021}
+    ]
+  },
+  {
+    "id": "pavel-voronov",
+    "name": "Pavel Voronov",
+    "headline": "Platform Lead at T-Bank",
+    "positions": [
+      {"org": "T-Bank", "title": "Platform Lead", "start": "2021-01-01", "end": null}
+    ]
+  },
+  {
+    "id": "igor-karpov",
+    "name": "Igor Karpov",
+    "headline": "AI Lead at MIPT",
+    "positions": [
+      {"org": "VK", "title": "AI Lead", "start": "2023-01-01", "end": null}
+    ],
+    "education": [
+      {"school": "MIPT", "start_year": 2015, "end_year": 2019}
+    ]
+  },
+  {
+    "id": "kate-orlova",
+    "name": "Kate Orlova",
+    "headline": "Senior ML Engineer at VK",
+    "positions": [
+      {"org": "VK", "title": "Senior ML Engineer", "start": "2022-06-01", "end": null}
+    ]
+  }
+]

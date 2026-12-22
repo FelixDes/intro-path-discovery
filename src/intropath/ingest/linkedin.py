@@ -13,7 +13,7 @@ import re
 from collections import Counter
 from datetime import date, datetime
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 from intropath.graph import scoring
 from intropath.models import ME, Edge, Person, Position
@@ -22,33 +22,74 @@ log = logging.getLogger(__name__)
 
 CONNECTIONS_FILE = "Connections.csv"
 MESSAGES_FILE = "messages.csv"
+RESERVED_IDS = frozenset({ME, "target:company"})
+_MONTHS_EN = {
+    "jan": 1,
+    "feb": 2,
+    "mar": 3,
+    "apr": 4,
+    "may": 5,
+    "jun": 6,
+    "jul": 7,
+    "aug": 8,
+    "sep": 9,
+    "oct": 10,
+    "nov": 11,
+    "dec": 12,
+}
 
 
 class ExportFormatError(ValueError):
     """The file does not look like the expected LinkedIn export file."""
 
 
+def is_valid_person_id(pid: str) -> bool:
+    """True for non-empty, whitespace-free IDs that do not collide with reserved nodes."""
+    cleaned = pid.strip()
+    return (
+        bool(cleaned)
+        and not any(char.isspace() for char in cleaned)
+        and cleaned.casefold() not in RESERVED_IDS
+    )
+
+
 def profile_id(url: str) -> str:
-    """https://www.linkedin.com/in/jane-doe-1a2b/ -> jane-doe-1a2b"""
+    """https://www.linkedin.com/in/jane-doe-1a2b/en -> jane-doe-1a2b"""
+    raw = url.strip()
+    if not raw:
+        return ""
+    if "://" not in raw and raw.casefold().startswith(("linkedin.com/", "www.linkedin.com/")):
+        raw = f"https://{raw}"
     try:
-        parsed = urlsplit(url.strip())
+        parsed = urlsplit(raw)
         host = (parsed.hostname or "").casefold()
         path = parsed.path.rstrip("/")
     except ValueError:
         return ""
-    if host and host != "linkedin.com" and not host.endswith(".linkedin.com"):
+    if host != "linkedin.com" and not host.endswith(".linkedin.com"):
         return ""
-    if not path or path in {"/in", "/pub"} or any(char.isspace() for char in path):
+    segments = [seg for seg in path.split("/") if seg]
+    slug = ""
+    for marker in ("in", "pub"):
+        if marker in segments:
+            idx = segments.index(marker)
+            if idx + 1 < len(segments):
+                slug = segments[idx + 1]
+            break
+    if not slug:
         return ""
-    return path.rsplit("/", 1)[-1].casefold()
+    decoded = unquote(slug).strip()
+    if not decoded or any(char.isspace() for char in decoded):
+        return ""
+    return decoded.casefold()
 
 
 def _rows(text: str, required: tuple[str, ...]) -> list[dict[str, str]]:
-    # LinkedIn can prefix the CSV with free-text notes and a blank line.
+    # LinkedIn can prefix the CSV with free-text (possibly multi-line quoted) notes.
     stream = io.StringIO(text.lstrip("\ufeff"), newline="")
     try:
-        for line in stream:
-            columns = next(csv.reader([line]), [])
+        reader = csv.reader(stream)
+        for columns in reader:
             if required[0] in columns:
                 break
         else:
@@ -74,7 +115,7 @@ def parse_connections(text: str) -> tuple[list[Person], list[Edge]]:
         url = (row.get("URL") or "").strip()
         name = " ".join((f"{row['First Name'] or ''} {row['Last Name'] or ''}").split())
         pid = profile_id(url)
-        if not name or not pid or pid in {ME, "target:company"} or pid in seen:
+        if not name or not is_valid_person_id(pid) or pid in seen:
             continue
         seen.add(pid)
         company = (row.get("Company") or "").strip()
@@ -119,6 +160,8 @@ def parse_messages(text: str, as_of: date, contacts: set[str] | None = None) -> 
         if owner not in urls:
             continue
         for pid in sorted(urls - {owner}):
+            if not is_valid_person_id(pid):
+                continue
             counts[pid] += 1
             if sent and (pid not in last or sent > last[pid]):
                 last[pid] = sent
@@ -149,8 +192,19 @@ def _participants(row: dict[str, str]) -> set[str]:
 def _parse_date(value: str | None, fmt: str) -> date | None:
     if not value or not value.strip():
         return None
+    cleaned = value.strip()
+    if fmt == "%d %b %Y":
+        match = re.fullmatch(r"(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})", cleaned)
+        if not match or match[2].casefold() not in _MONTHS_EN:
+            log.warning("Пропущена некорректная дата в CSV.")
+            return None
+        try:
+            return date(int(match[3]), _MONTHS_EN[match[2].casefold()], int(match[1]))
+        except ValueError:
+            log.warning("Пропущена некорректная дата в CSV.")
+            return None
     try:
-        return datetime.strptime(value.strip(), fmt).date()
+        return datetime.strptime(cleaned, fmt).date()
     except ValueError:
         log.warning("Пропущена некорректная дата в CSV.")
         return None

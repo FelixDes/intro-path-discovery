@@ -1,0 +1,461 @@
+{
+  "mode": "live_llm",
+  "model": "deepseek-chat",
+  "org_resolution": {
+    "total_pairs": 120,
+    "positive_pairs": 60,
+    "negative_pairs": 60,
+    "regex_baseline": {
+      "precision": 1.0,
+      "recall": 0.0667,
+      "f1": 0.125,
+      "tp": 4,
+      "fp": 0,
+      "fn": 56,
+      "accuracy": 0.5333,
+      "by_category": {
+        "abbreviations": 0.0,
+        "bilingual": 0.0,
+        "distinct": 1.0,
+        "hard_negatives": 1.0,
+        "legal_forms": 0.5714,
+        "subsidiaries": 0.0
+      },
+      "errors_sample": [
+        {
+          "type": "FN",
+          "a": "ООО Яндекс",
+          "b": "Yandex",
+          "same": true,
+          "category": "bilingual"
+        },
+        {
+          "type": "FN",
+          "a": "Яндекс",
+          "b": "Yandex LLC",
+          "same": true,
+          "category": "bilingual"
+        },
+        {
+          "type": "FN",
+          "a": "Yandex Cloud",
+          "b": "Yandex",
+          "same": true,
+          "category": "subsidiaries"
+        },
+        {
+          "type": "FN",
+          "a": "Яндекс Облако",
+          "b": "Yandex Cloud",
+          "same": true,
+          "category": "bilingual"
+        },
+        {
+          "type": "FN",
+          "a": "ПАО Сбербанк",
+          "b": "Sber",
+          "same": true,
+          "category": "bilingual"
+        },
+        {
+          "type": "FN",
+          "a": "Сбер",
+          "b": "Sberbank",
+          "same": true,
+          "category": "bilingual"
+        },
+        {
+          "type": "FN",
+          "a": "Sber AI",
+          "b": "Sberbank",
+          "same": true,
+          "category": "subsidiaries"
+        },
+        {
+          "type": "FN",
+          "a": "Тинькофф",
+          "b": "T-Bank",
+          "same": true,
+          "category": "bilingual"
+        },
+        {
+          "type": "FN",
+          "a": "Т-Банк",
+          "b": "T-Bank",
+          "same": true,
+          "category": "bilingual"
+        },
+        {
+          "type": "FN",
+          "a": "АО Тинькофф Банк",
+          "b": "Tinkoff",
+          "same": true,
+          "category": "bilingual"
+        }
+      ]
+    },
+    "llm_resolver": {
+      "precision": 0.9661,
+      "recall": 0.95,
+      "f1": 0.958,
+      "tp": 57,
+      "fp": 2,
+      "fn": 3,
+      "accuracy": 0.9583,
+      "by_category": {
+        "abbreviations": 1.0,
+        "bilingual": 0.9355,
+        "distinct": 0.9091,
+        "hard_negatives": 0.9796,
+        "legal_forms": 1.0,
+        "subsidiaries": 0.875
+      },
+      "errors_sample": [
+        {
+          "type": "FN",
+          "a": "Т-Банк",
+          "b": "T-Bank",
+          "same": true,
+          "category": "bilingual"
+        },
+        {
+          "type": "FN",
+          "a": "Mail.ru Group",
+          "b": "VK",
+          "same": true,
+          "category": "bilingual"
+        },
+        {
+          "type": "FN",
+          "a": "AWS",
+          "b": "Amazon",
+          "same": true,
+          "category": "subsidiaries"
+        },
+        {
+          "type": "FP",
+          "a": "OpenAI",
+          "b": "OpenAI Forum Community",
+          "same": false,
+          "category": "hard_negatives"
+        },
+        {
+          "type": "FP",
+          "a": "Stripe",
+          "b": "Stripe Press",
+          "same": false,
+          "category": "distinct"
+        }
+      ],
+      "elapsed_s": 4.545,
+      "resolved_alias_count": 63
+    }
+  },
+  "bilingual_graph_e2e": {
+    "nodes": 11,
+    "regex_edges": 5,
+    "regex_weighted": {
+      "nDCG@5": 0.0,
+      "Precision@3": 0.0,
+      "MRR@5": 0.0,
+      "Recall@5": 0.0,
+      "correct_empty": 2,
+      "avg_ms": 0.038,
+      "p50_ms": 0.044,
+      "p95_ms": 0.103
+    },
+    "llm_edges": 11,
+    "llm_alias_count": 8,
+    "llm_weighted": {
+      "nDCG@5": 0.9407982364284867,
+      "Precision@3": 0.5,
+      "MRR@5": 1.0,
+      "Recall@5": 1.0,
+      "correct_empty": 2,
+      "avg_ms": 0.066,
+      "p50_ms": 0.047,
+      "p95_ms": 0.148
+    }
+  },
+  "query_parsing": {
+    "total_queries": 30,
+    "exact_match_baseline": {
+      "intent_accuracy": 0.2,
+      "target_accuracy": 0.2,
+      "role_accuracy": 0.6667,
+      "role_compatible_accuracy": 0.6667,
+      "include_former_accuracy": 0.8,
+      "exact_match_all": 0.2,
+      "errors_sample": [
+        {
+          "query": "кто-нибудь из ML-команды Acme",
+          "expected": {
+            "kind": "company",
+            "target": "Acme",
+            "role_filter": "ML",
+            "include_former": true
+          },
+          "predicted": {
+            "kind": "unknown",
+            "target": null,
+            "role_filter": null,
+            "include_former": true
+          }
+        },
+        {
+          "query": "Нужен CTO в QuantumGrid",
+          "expected": {
+            "kind": "company",
+            "target": "QuantumGrid",
+            "role_filter": "CTO",
+            "include_former": true
+          },
+          "predicted": {
+            "kind": "unknown",
+            "target": null,
+            "role_filter": null,
+            "include_former": true
+          }
+        },
+        {
+          "query": "Кто сейчас работает в Acme, без бывших сотрудников",
+          "expected": {
+            "kind": "company",
+            "target": "Acme",
+            "role_filter": null,
+            "include_former": false
+          },
+          "predicted": {
+            "kind": "unknown",
+            "target": null,
+            "role_filter": null,
+            "include_former": true
+          }
+        },
+        {
+          "query": "Only current ML engineers at NeuralForge",
+          "expected": {
+            "kind": "company",
+            "target": "NeuralForge",
+            "role_filter": "ML",
+            "include_former": false
+          },
+          "predicted": {
+            "kind": "unknown",
+            "target": null,
+            "role_filter": null,
+            "include_former": true
+          }
+        },
+        {
+          "query": "Познакомь с Ivan Petrov",
+          "expected": {
+            "kind": "person",
+            "target": "ivan-petrov-demo",
+            "role_filter": null,
+            "include_former": true
+          },
+          "predicted": {
+            "kind": "unknown",
+            "target": null,
+            "role_filter": null,
+            "include_former": true
+          }
+        },
+        {
+          "query": "Connect me with Grace Lin",
+          "expected": {
+            "kind": "person",
+            "target": "grace-lin",
+            "role_filter": null,
+            "include_former": true
+          },
+          "predicted": {
+            "kind": "unknown",
+            "target": null,
+            "role_filter": null,
+            "include_former": true
+          }
+        },
+        {
+          "query": "Как выйти на Бориса Ковалева (boris-kovalev)?",
+          "expected": {
+            "kind": "person",
+            "target": "boris-kovalev",
+            "role_filter": null,
+            "include_former": true
+          },
+          "predicted": {
+            "kind": "unknown",
+            "target": null,
+            "role_filter": null,
+            "include_former": true
+          }
+        },
+        {
+          "query": "Ищу Head of AI в FinBridge",
+          "expected": {
+            "kind": "company",
+            "target": "FinBridge",
+            "role_filter": "AI",
+            "include_former": true
+          },
+          "predicted": {
+            "kind": "unknown",
+            "target": null,
+            "role_filter": null,
+            "include_former": true
+          }
+        },
+        {
+          "query": "Кто может представить в Sber?",
+          "expected": {
+            "kind": "company",
+            "target": "Sber",
+            "role_filter": null,
+            "include_former": true
+          },
+          "predicted": {
+            "kind": "unknown",
+            "target": null,
+            "role_filter": null,
+            "include_former": true
+          }
+        },
+        {
+          "query": "Нужен выход на команду Яндекс Облака",
+          "expected": {
+            "kind": "company",
+            "target": "Yandex",
+            "role_filter": null,
+            "include_former": true
+          },
+          "predicted": {
+            "kind": "unknown",
+            "target": null,
+            "role_filter": null,
+            "include_former": true
+          }
+        }
+      ]
+    },
+    "llm_parser": {
+      "intent_accuracy": 1.0,
+      "target_accuracy": 1.0,
+      "role_accuracy": 0.9,
+      "role_compatible_accuracy": 0.9,
+      "include_former_accuracy": 1.0,
+      "exact_match_all": 0.9,
+      "errors_sample": [
+        {
+          "query": "Find me an intro to VectorCloud VP Engineering",
+          "expected": {
+            "kind": "company",
+            "target": "VectorCloud",
+            "role_filter": "Engineering",
+            "include_former": true
+          },
+          "predicted": {
+            "kind": "company",
+            "target": "VectorCloud",
+            "role_filter": "VP Engineering",
+            "include_former": true
+          }
+        },
+        {
+          "query": "кто в Globex занимается продажами или продуктом?",
+          "expected": {
+            "kind": "company",
+            "target": "Globex",
+            "role_filter": "Product",
+            "include_former": true
+          },
+          "predicted": {
+            "kind": "company",
+            "target": "Globex",
+            "role_filter": "Sales",
+            "include_former": true
+          }
+        },
+        {
+          "query": "Research Scientist в BioScale",
+          "expected": {
+            "kind": "company",
+            "target": "BioScale",
+            "role_filter": "Scientist",
+            "include_former": true
+          },
+          "predicted": {
+            "kind": "company",
+            "target": "BioScale",
+            "role_filter": "Research Scientist",
+            "include_former": true
+          }
+        }
+      ],
+      "elapsed_s": 17.72
+    }
+  },
+  "profile_extraction": {
+    "total_profiles": 25,
+    "gold_positions": 51,
+    "gold_education": 20,
+    "gold_boards": 7,
+    "llm_extractor": {
+      "elapsed_s": 17.646,
+      "positions": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 51,
+        "fp": 0,
+        "fn": 0
+      },
+      "education": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0
+      },
+      "boards": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 7,
+        "fp": 0,
+        "fn": 0
+      },
+      "title_accuracy": 1.0,
+      "start_year_accuracy": 1.0,
+      "start_month_accuracy": 1.0,
+      "end_year_accuracy": 1.0,
+      "education_year_accuracy": 1.0,
+      "board_date_accuracy": 1.0,
+      "errors_sample": []
+    }
+  },
+  "explanations": {
+    "total_paths": 20,
+    "template_rationale_nonempty": 20,
+    "llm_explainer": {
+      "elapsed_s": 41.707,
+      "grounded_paths_rate": 1.0,
+      "avg_grounded_ratio": 1.0,
+      "judge_avg_grounding": 4.8,
+      "judge_avg_helpfulness": 4.3,
+      "judge_avg_tone": 4.6,
+      "judge_note": "Self-judge (same model as generator); paired with deterministic verify_explanation.",
+      "errors_sample": []
+    }
+  },
+  "trace_summary": {
+    "total_calls": 97,
+    "ok_calls": 97,
+    "error_calls": 0,
+    "avg_latency_s": 0.848,
+    "total_prompt_tokens": 61451,
+    "total_completion_tokens": 12626
+  }
+}

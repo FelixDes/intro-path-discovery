@@ -1,0 +1,285 @@
+{
+  "mode": "baseline_only",
+  "model": null,
+  "org_resolution": {
+    "total_pairs": 120,
+    "positive_pairs": 60,
+    "negative_pairs": 60,
+    "regex_baseline": {
+      "precision": 1.0,
+      "recall": 0.0667,
+      "f1": 0.125,
+      "tp": 4,
+      "fp": 0,
+      "fn": 56,
+      "accuracy": 0.5333,
+      "by_category": {
+        "abbreviations": 0.0,
+        "bilingual": 0.0,
+        "distinct": 1.0,
+        "hard_negatives": 1.0,
+        "legal_forms": 0.5714,
+        "subsidiaries": 0.0
+      },
+      "errors_sample": [
+        {
+          "type": "FN",
+          "a": "ООО Яндекс",
+          "b": "Yandex",
+          "same": true,
+          "category": "bilingual"
+        },
+        {
+          "type": "FN",
+          "a": "Яндекс",
+          "b": "Yandex LLC",
+          "same": true,
+          "category": "bilingual"
+        },
+        {
+          "type": "FN",
+          "a": "Yandex Cloud",
+          "b": "Yandex",
+          "same": true,
+          "category": "subsidiaries"
+        },
+        {
+          "type": "FN",
+          "a": "Яндекс Облако",
+          "b": "Yandex Cloud",
+          "same": true,
+          "category": "bilingual"
+        },
+        {
+          "type": "FN",
+          "a": "ПАО Сбербанк",
+          "b": "Sber",
+          "same": true,
+          "category": "bilingual"
+        },
+        {
+          "type": "FN",
+          "a": "Сбер",
+          "b": "Sberbank",
+          "same": true,
+          "category": "bilingual"
+        },
+        {
+          "type": "FN",
+          "a": "Sber AI",
+          "b": "Sberbank",
+          "same": true,
+          "category": "subsidiaries"
+        },
+        {
+          "type": "FN",
+          "a": "Тинькофф",
+          "b": "T-Bank",
+          "same": true,
+          "category": "bilingual"
+        },
+        {
+          "type": "FN",
+          "a": "Т-Банк",
+          "b": "T-Bank",
+          "same": true,
+          "category": "bilingual"
+        },
+        {
+          "type": "FN",
+          "a": "АО Тинькофф Банк",
+          "b": "Tinkoff",
+          "same": true,
+          "category": "bilingual"
+        }
+      ]
+    }
+  },
+  "bilingual_graph_e2e": {
+    "nodes": 11,
+    "regex_edges": 5,
+    "regex_weighted": {
+      "nDCG@5": 0.0,
+      "Precision@3": 0.0,
+      "MRR@5": 0.0,
+      "Recall@5": 0.0,
+      "correct_empty": 2,
+      "avg_ms": 0.031,
+      "p50_ms": 0.029,
+      "p95_ms": 0.08
+    }
+  },
+  "query_parsing": {
+    "total_queries": 30,
+    "exact_match_baseline": {
+      "intent_accuracy": 0.2,
+      "target_accuracy": 0.2,
+      "role_accuracy": 0.6667,
+      "role_compatible_accuracy": 0.6667,
+      "include_former_accuracy": 0.8,
+      "exact_match_all": 0.2,
+      "errors_sample": [
+        {
+          "query": "кто-нибудь из ML-команды Acme",
+          "expected": {
+            "kind": "company",
+            "target": "Acme",
+            "role_filter": "ML",
+            "include_former": true
+          },
+          "predicted": {
+            "kind": "unknown",
+            "target": null,
+            "role_filter": null,
+            "include_former": true
+          }
+        },
+        {
+          "query": "Нужен CTO в QuantumGrid",
+          "expected": {
+            "kind": "company",
+            "target": "QuantumGrid",
+            "role_filter": "CTO",
+            "include_former": true
+          },
+          "predicted": {
+            "kind": "unknown",
+            "target": null,
+            "role_filter": null,
+            "include_former": true
+          }
+        },
+        {
+          "query": "Кто сейчас работает в Acme, без бывших сотрудников",
+          "expected": {
+            "kind": "company",
+            "target": "Acme",
+            "role_filter": null,
+            "include_former": false
+          },
+          "predicted": {
+            "kind": "unknown",
+            "target": null,
+            "role_filter": null,
+            "include_former": true
+          }
+        },
+        {
+          "query": "Only current ML engineers at NeuralForge",
+          "expected": {
+            "kind": "company",
+            "target": "NeuralForge",
+            "role_filter": "ML",
+            "include_former": false
+          },
+          "predicted": {
+            "kind": "unknown",
+            "target": null,
+            "role_filter": null,
+            "include_former": true
+          }
+        },
+        {
+          "query": "Познакомь с Ivan Petrov",
+          "expected": {
+            "kind": "person",
+            "target": "ivan-petrov-demo",
+            "role_filter": null,
+            "include_former": true
+          },
+          "predicted": {
+            "kind": "unknown",
+            "target": null,
+            "role_filter": null,
+            "include_former": true
+          }
+        },
+        {
+          "query": "Connect me with Grace Lin",
+          "expected": {
+            "kind": "person",
+            "target": "grace-lin",
+            "role_filter": null,
+            "include_former": true
+          },
+          "predicted": {
+            "kind": "unknown",
+            "target": null,
+            "role_filter": null,
+            "include_former": true
+          }
+        },
+        {
+          "query": "Как выйти на Бориса Ковалева (boris-kovalev)?",
+          "expected": {
+            "kind": "person",
+            "target": "boris-kovalev",
+            "role_filter": null,
+            "include_former": true
+          },
+          "predicted": {
+            "kind": "unknown",
+            "target": null,
+            "role_filter": null,
+            "include_former": true
+          }
+        },
+        {
+          "query": "Ищу Head of AI в FinBridge",
+          "expected": {
+            "kind": "company",
+            "target": "FinBridge",
+            "role_filter": "AI",
+            "include_former": true
+          },
+          "predicted": {
+            "kind": "unknown",
+            "target": null,
+            "role_filter": null,
+            "include_former": true
+          }
+        },
+        {
+          "query": "Кто может представить в Sber?",
+          "expected": {
+            "kind": "company",
+            "target": "Sber",
+            "role_filter": null,
+            "include_former": true
+          },
+          "predicted": {
+            "kind": "unknown",
+            "target": null,
+            "role_filter": null,
+            "include_former": true
+          }
+        },
+        {
+          "query": "Нужен выход на команду Яндекс Облака",
+          "expected": {
+            "kind": "company",
+            "target": "Yandex",
+            "role_filter": null,
+            "include_former": true
+          },
+          "predicted": {
+            "kind": "unknown",
+            "target": null,
+            "role_filter": null,
+            "include_former": true
+          }
+        }
+      ]
+    }
+  },
+  "profile_extraction": {
+    "total_profiles": 25,
+    "gold_positions": 51,
+    "gold_education": 20,
+    "gold_boards": 7
+  },
+  "explanations": {
+    "total_paths": 20,
+    "template_rationale_nonempty": 20
+  }
+}

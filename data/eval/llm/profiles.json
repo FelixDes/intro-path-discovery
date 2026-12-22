@@ -1,0 +1,431 @@
+[
+  {
+    "id": "prof-01",
+    "text": "Contact\nivan.petrov@example.org\nTop Skills\nPyTorch · Distributed Training · Python\nLanguages: Russian (Native), English (Full Professional)\n\nIvan Petrov\nStaff ML Engineer at Acme\nSaint Petersburg, Russia\n\nSummary\nBuilding ranking models and search infra.\n\nExperience\nAcme\n4 yrs 9 mos\nStaff ML Engineer\nApril 2022 - Present (2 yrs 9 mos)\n• Led LLM reranking rollout across 12M DAU.\nSenior ML Engineer\nApril 2020 - March 2022 (2 yrs)\n\nGlobex\nSenior Data Scientist\nJune 2017 - March 2020 (2 yrs 10 mos)\n\nEducation\nITMO University\nMaster of Science (MS), Computer Science · (2015 - 2017)\nPage 1 of 2",
+    "gold": {
+      "id": "prof-01",
+      "name": "Ivan Petrov",
+      "headline": "Staff ML Engineer at Acme",
+      "positions": [
+        {"org": "Acme", "title": "Staff ML Engineer", "start": "2022-04-01", "end": null},
+        {"org": "Acme", "title": "Senior ML Engineer", "start": "2020-04-01", "end": "2022-03-01"},
+        {"org": "Globex", "title": "Senior Data Scientist", "start": "2017-06-01", "end": "2020-03-01"}
+      ],
+      "education": [
+        {"school": "ITMO University", "degree": "Master of Science (MS), Computer Science", "start_year": 2015, "end_year": 2017}
+      ],
+      "boards": []
+    }
+  },
+  {
+    "id": "prof-02",
+    "text": "Анна Смирнова\nРуководитель команды NLP в ООО Яндекс | Москва\nНавыки: NLP, Transformers, C++, Python\n\nОпыт работы:\nООО Яндекс\n• Team Lead NLP — с сентября 2021 по настоящее время\n• Senior NLP Researcher — с марта 2020 по август 2021\n\nПАО Сбербанк\nML Engineer, февраль 2019 — март 2020\n\nОбразование:\nМФТИ, ФУПМ, бакалавр прикладной математики и физики (2014–2018)\nСертификаты: DeepLearning.AI NLP Specialization (2020)",
+    "gold": {
+      "id": "prof-02",
+      "name": "Анна Смирнова",
+      "headline": "Руководитель команды NLP в ООО Яндекс",
+      "positions": [
+        {"org": "ООО Яндекс", "title": "Team Lead NLP", "start": "2021-09-01", "end": null},
+        {"org": "ООО Яндекс", "title": "Senior NLP Researcher", "start": "2020-03-01", "end": "2021-08-01"},
+        {"org": "ПАО Сбербанк", "title": "ML Engineer", "start": "2019-02-01", "end": "2020-03-01"}
+      ],
+      "education": [
+        {"school": "МФТИ", "degree": "бакалавр прикладной математики и физики", "start_year": 2014, "end_year": 2018}
+      ],
+      "boards": []
+    }
+  },
+  {
+    "id": "prof-03",
+    "text": "Elena Vance — CTO at VectorCloud\nBoston Area\n\nWork History:\nVectorCloud, CTO (Jan 2022 – Present)\nCloudNine, Principal Architect (May 2018 – Dec 2021)\n\nBoard & Advisory:\nNon-executive member of the Board of Directors at OpenAI Ethics Board from January 2021 until January 2025.\n\nEducation: MIT, B.S. in Electrical Engineering & Computer Science, Class of 2014 (2010–2014).",
+    "gold": {
+      "id": "prof-03",
+      "name": "Elena Vance",
+      "headline": "CTO at VectorCloud",
+      "positions": [
+        {"org": "VectorCloud", "title": "CTO", "start": "2022-01-01", "end": null},
+        {"org": "CloudNine", "title": "Principal Architect", "start": "2018-05-01", "end": "2021-12-01"}
+      ],
+      "education": [
+        {"school": "MIT", "degree": "B.S. in Electrical Engineering & Computer Science", "start_year": 2010, "end_year": 2014}
+      ],
+      "boards": [
+        {"org": "OpenAI Ethics Board", "start": "2021-01-01", "end": "2025-01-01"}
+      ]
+    }
+  },
+  {
+    "id": "prof-04",
+    "text": "Дмитрий Волков — Senior Backend Developer.\nС мая 2023 года отвечает за высоконагруженные сервисы в JetBrains. До этого три года (январь 2020 — апрель 2023) работал Backend Developer в VK.\nВыпускник СПбГУ, математико-механический факультет, учился с 2016 по 2020 год.",
+    "gold": {
+      "id": "prof-04",
+      "name": "Дмитрий Волков",
+      "headline": "Senior Backend Developer",
+      "positions": [
+        {"org": "JetBrains", "title": "Senior Backend Developer", "start": "2023-05-01", "end": null},
+        {"org": "VK", "title": "Backend Developer", "start": "2020-01-01", "end": "2023-04-01"}
+      ],
+      "education": [
+        {"school": "СПбГУ", "degree": null, "start_year": 2016, "end_year": 2020}
+      ],
+      "boards": []
+    }
+  },
+  {
+    "id": "prof-05",
+    "text": "Sarah Lin\nPartner at SeedFund\nPreviously served as VP Product at FinBridge (exact dates omitted in bio). Elected to the Board of Directors of QuantumGrid in March 2022 and still serves there.",
+    "gold": {
+      "id": "prof-05",
+      "name": "Sarah Lin",
+      "headline": "Partner at SeedFund",
+      "positions": [
+        {"org": "SeedFund", "title": "Partner", "start": null, "end": null},
+        {"org": "FinBridge", "title": "VP Product", "start": null, "end": null}
+      ],
+      "education": [],
+      "boards": [
+        {"org": "QuantumGrid", "start": "2022-03-01", "end": null}
+      ]
+    }
+  },
+  {
+    "id": "prof-06",
+    "text": "РЕЗЮМЕ: Олег Тарасов\nТекущее место работы: Т-Банк, Tech Lead (март 2021 — н.в.)\nПредыдущий опыт: Авито, Software Engineer (июль 2018 — февраль 2021)\nВысшее образование: НИУ ВШЭ, программная инженерия, 2014–2018\nЯзыки: русский, английский B2",
+    "gold": {
+      "id": "prof-06",
+      "name": "Олег Тарасов",
+      "headline": null,
+      "positions": [
+        {"org": "Т-Банк", "title": "Tech Lead", "start": "2021-03-01", "end": null},
+        {"org": "Авито", "title": "Software Engineer", "start": "2018-07-01", "end": "2021-02-01"}
+      ],
+      "education": [
+        {"school": "НИУ ВШЭ", "degree": "программная инженерия", "start_year": 2014, "end_year": 2018}
+      ],
+      "boards": []
+    }
+  },
+  {
+    "id": "prof-07",
+    "text": "Marcus Chen\nSan Francisco Bay Area\n\nExperience\nOrbitAI — Founding Engineer (Jan 2024 - Present)\nStripe\n• Senior Software Engineer (Jul 2022 - Dec 2023)\n• Software Engineer (May 2021 - Jun 2022)\nDatabricks — SWE Intern (Jun 2020 - Sep 2020)\n\nEducation\nUC Berkeley · BA Computer Science · 2017 - 2021\nPage 2 of 2",
+    "gold": {
+      "id": "prof-07",
+      "name": "Marcus Chen",
+      "headline": null,
+      "positions": [
+        {"org": "OrbitAI", "title": "Founding Engineer", "start": "2024-01-01", "end": null},
+        {"org": "Stripe", "title": "Senior Software Engineer", "start": "2022-07-01", "end": "2023-12-01"},
+        {"org": "Stripe", "title": "Software Engineer", "start": "2021-05-01", "end": "2022-06-01"},
+        {"org": "Databricks", "title": "SWE Intern", "start": "2020-06-01", "end": "2020-09-01"}
+      ],
+      "education": [
+        {"school": "UC Berkeley", "degree": "BA Computer Science", "start_year": 2017, "end_year": 2021}
+      ],
+      "boards": []
+    }
+  },
+  {
+    "id": "prof-08",
+    "text": "Мария Белова — Head of Data Science в Ozon Tech\nОпыт:\n• Ozon Tech — Head of Data Science (ноябрь 2022 — настоящее время)\n• МТС Диджитал — Senior DS (февраль 2020 — октябрь 2022)\nОбразование: Университет ИТМО, 2015–2019, Программная инженерия",
+    "gold": {
+      "id": "prof-08",
+      "name": "Мария Белова",
+      "headline": "Head of Data Science в Ozon Tech",
+      "positions": [
+        {"org": "Ozon Tech", "title": "Head of Data Science", "start": "2022-11-01", "end": null},
+        {"org": "МТС Диджитал", "title": "Senior DS", "start": "2020-02-01", "end": "2022-10-01"}
+      ],
+      "education": [
+        {"school": "Университет ИТМО", "degree": "Программная инженерия", "start_year": 2015, "end_year": 2019}
+      ],
+      "boards": []
+    }
+  },
+  {
+    "id": "prof-09",
+    "text": "David Kim\nResearch Scientist at Google DeepMind since 2023. Previously Postdoctoral Fellow at ETH Zurich (2021–2023).\nPhD in Computer Science, Stanford University, 2016–2021.",
+    "gold": {
+      "id": "prof-09",
+      "name": "David Kim",
+      "headline": null,
+      "positions": [
+        {"org": "Google DeepMind", "title": "Research Scientist", "start": "2023-01-01", "end": null},
+        {"org": "ETH Zurich", "title": "Postdoctoral Fellow", "start": "2021-01-01", "end": "2023-01-01"}
+      ],
+      "education": [
+        {"school": "Stanford University", "degree": "PhD in Computer Science", "start_year": 2016, "end_year": 2021}
+      ],
+      "boards": []
+    }
+  },
+  {
+    "id": "prof-10",
+    "text": "Ирина Соколова\nС января 2019 года возглавляет FinBridge в должности CEO. С июня 2021 по июнь 2025 входила в совет директоров как независимый директор в ПАО Альфа-Банк.\nОкончила МГУ имени М.В. Ломоносова (2008–2013).",
+    "gold": {
+      "id": "prof-10",
+      "name": "Ирина Соколова",
+      "headline": null,
+      "positions": [
+        {"org": "FinBridge", "title": "CEO", "start": "2019-01-01", "end": null}
+      ],
+      "education": [
+        {"school": "МГУ имени М.В. Ломоносова", "degree": null, "start_year": 2008, "end_year": 2013}
+      ],
+      "boards": [
+        {"org": "ПАО Альфа-Банк", "start": "2021-06-01", "end": "2025-06-01"}
+      ]
+    }
+  },
+  {
+    "id": "prof-11",
+    "text": "Lucas Meyer\nTop Skills: Kubernetes, Transformers, Rust\n\nExperience:\nHugging Face — MLOps Lead (Aug 2022 – Present)\nGitLab — Platform Engineer (Apr 2019 – Jul 2022)\n\nEducation: Technical University of Munich, MS Informatics (2017–2019)\nHonors: Dean's List 2019",
+    "gold": {
+      "id": "prof-11",
+      "name": "Lucas Meyer",
+      "headline": null,
+      "positions": [
+        {"org": "Hugging Face", "title": "MLOps Lead", "start": "2022-08-01", "end": null},
+        {"org": "GitLab", "title": "Platform Engineer", "start": "2019-04-01", "end": "2022-07-01"}
+      ],
+      "education": [
+        {"school": "Technical University of Munich", "degree": "MS Informatics", "start_year": 2017, "end_year": 2019}
+      ],
+      "boards": []
+    }
+  },
+  {
+    "id": "prof-12",
+    "text": "Никита Зайцев\nPrincipal Scientist в BioScale (январь 2023 — н.в.)\nРанее: DeepLab, Senior Researcher (февраль 2021 — декабрь 2022)\nВыпускник Сколтех (2019–2021, MSc).",
+    "gold": {
+      "id": "prof-12",
+      "name": "Никита Зайцев",
+      "headline": null,
+      "positions": [
+        {"org": "BioScale", "title": "Principal Scientist", "start": "2023-01-01", "end": null},
+        {"org": "DeepLab", "title": "Senior Researcher", "start": "2021-02-01", "end": "2022-12-01"}
+      ],
+      "education": [
+        {"school": "Сколтех", "degree": "MSc", "start_year": 2019, "end_year": 2021}
+      ],
+      "boards": []
+    }
+  },
+  {
+    "id": "prof-13",
+    "text": "Claire Dubois\nProduct Director at Anthropic (September 2023 – Present)\nGroup PM at Notion (January 2020 – August 2023)\nAlso serves as Board Advisor on the Board of Directors at BioScale since January 2024.",
+    "gold": {
+      "id": "prof-13",
+      "name": "Claire Dubois",
+      "headline": null,
+      "positions": [
+        {"org": "Anthropic", "title": "Product Director", "start": "2023-09-01", "end": null},
+        {"org": "Notion", "title": "Group PM", "start": "2020-01-01", "end": "2023-08-01"}
+      ],
+      "education": [],
+      "boards": [
+        {"org": "BioScale", "start": "2024-01-01", "end": null}
+      ]
+    }
+  },
+  {
+    "id": "prof-14",
+    "text": "Павел Воронов\nHead of Infrastructure в Yandex Cloud (май 2021 — настоящее время)\nSystem Architect в Контур (сентябрь 2017 — апрель 2021)\nУрФУ, 2012–2016",
+    "gold": {
+      "id": "prof-14",
+      "name": "Павел Воронов",
+      "headline": null,
+      "positions": [
+        {"org": "Yandex Cloud", "title": "Head of Infrastructure", "start": "2021-05-01", "end": null},
+        {"org": "Контур", "title": "System Architect", "start": "2017-09-01", "end": "2021-04-01"}
+      ],
+      "education": [
+        {"school": "УрФУ", "degree": null, "start_year": 2012, "end_year": 2016}
+      ],
+      "boards": []
+    }
+  },
+  {
+    "id": "prof-15",
+    "text": "Rachel Green\nVP Sales at Figma (Mar 2022 - Present)\nEnterprise AE at Linear (Oct 2019 - Feb 2022)\nEducation: Harvard University, MBA (2017 - 2019)",
+    "gold": {
+      "id": "prof-15",
+      "name": "Rachel Green",
+      "headline": null,
+      "positions": [
+        {"org": "Figma", "title": "VP Sales", "start": "2022-03-01", "end": null},
+        {"org": "Linear", "title": "Enterprise AE", "start": "2019-10-01", "end": "2022-02-01"}
+      ],
+      "education": [
+        {"school": "Harvard University", "degree": "MBA", "start_year": 2017, "end_year": 2019}
+      ],
+      "boards": []
+    }
+  },
+  {
+    "id": "prof-16",
+    "text": "Сергей Лебедев\nAI Architect в Sber AI (2022-01 — н.в.)\nSenior ML Engineer в Лаборатория Касперского (2018-04 — 2021-12)\nБакалавриат: МГТУ им. Баумана, 2013–2017",
+    "gold": {
+      "id": "prof-16",
+      "name": "Сергей Лебедев",
+      "headline": null,
+      "positions": [
+        {"org": "Sber AI", "title": "AI Architect", "start": "2022-01-01", "end": null},
+        {"org": "Лаборатория Касперского", "title": "Senior ML Engineer", "start": "2018-04-01", "end": "2021-12-01"}
+      ],
+      "education": [
+        {"school": "МГТУ им. Баумана", "degree": "Бакалавриат", "start_year": 2013, "end_year": 2017}
+      ],
+      "boards": []
+    }
+  },
+  {
+    "id": "prof-17",
+    "text": "Tomoko Sato\nRobotics Lead at RoboStack (Feb 2024 - Present)\nResearch Engineer at NVIDIA (Jul 2020 - Jan 2024)\nCMU, MS Robotics (2018 - 2020)",
+    "gold": {
+      "id": "prof-17",
+      "name": "Tomoko Sato",
+      "headline": null,
+      "positions": [
+        {"org": "RoboStack", "title": "Robotics Lead", "start": "2024-02-01", "end": null},
+        {"org": "NVIDIA", "title": "Research Engineer", "start": "2020-07-01", "end": "2024-01-01"}
+      ],
+      "education": [
+        {"school": "CMU", "degree": "MS Robotics", "start_year": 2018, "end_year": 2020}
+      ],
+      "boards": []
+    }
+  },
+  {
+    "id": "prof-18",
+    "text": "Екатерина Орлова\nSenior PM в 2ГИС с августа 2021 года. С марта 2019 по июль 2021 работала аналитиком в ВТБ.",
+    "gold": {
+      "id": "prof-18",
+      "name": "Екатерина Орлова",
+      "headline": null,
+      "positions": [
+        {"org": "2ГИС", "title": "Senior PM", "start": "2021-08-01", "end": null},
+        {"org": "ВТБ", "title": "аналитик", "start": "2019-03-01", "end": "2021-07-01"}
+      ],
+      "education": [],
+      "boards": []
+    }
+  },
+  {
+    "id": "prof-19",
+    "text": "Jack Miller\nBoard Chair at QuantumGrid (Jan 2021 - Present) and Board Member at VectorCloud (Jun 2022 - Dec 2025).\nAdvisor at QuantumGrid (Jan 2024 - Present).",
+    "gold": {
+      "id": "prof-19",
+      "name": "Jack Miller",
+      "headline": null,
+      "positions": [
+        {"org": "QuantumGrid", "title": "Advisor", "start": "2024-01-01", "end": null}
+      ],
+      "education": [],
+      "boards": [
+        {"org": "QuantumGrid", "start": "2021-01-01", "end": null},
+        {"org": "VectorCloud", "start": "2022-06-01", "end": "2025-12-01"}
+      ]
+    }
+  },
+  {
+    "id": "prof-20",
+    "text": "Артем Соколов — разработчик в ООО Яндекс (даты работы не указаны). Окончил ИТМО в 2020 году (поступил в 2016).",
+    "gold": {
+      "id": "prof-20",
+      "name": "Артем Соколов",
+      "headline": null,
+      "positions": [
+        {"org": "ООО Яндекс", "title": "разработчик", "start": null, "end": null}
+      ],
+      "education": [
+        {"school": "ИТМО", "degree": null, "start_year": 2016, "end_year": 2020}
+      ],
+      "boards": []
+    }
+  },
+  {
+    "id": "prof-21",
+    "text": "Nina Patel\nStaff Security Engineer at Cloudflare (Nov 2021 - Present)\nSecurity Engineer at OpenAI (May 2019 - Oct 2021)\nUniversity of Waterloo, BMath CS (2014 - 2019)",
+    "gold": {
+      "id": "prof-21",
+      "name": "Nina Patel",
+      "headline": null,
+      "positions": [
+        {"org": "Cloudflare", "title": "Staff Security Engineer", "start": "2021-11-01", "end": null},
+        {"org": "OpenAI", "title": "Security Engineer", "start": "2019-05-01", "end": "2021-10-01"}
+      ],
+      "education": [
+        {"school": "University of Waterloo", "degree": "BMath CS", "start_year": 2014, "end_year": 2019}
+      ],
+      "boards": []
+    }
+  },
+  {
+    "id": "prof-22",
+    "text": "Виктор Морозов\nData Engineer в Озон (2023-03 - н.в.)\nBI Developer в Сбер (2020-09 - 2023-02)\nНГУ, 2015 - 2019",
+    "gold": {
+      "id": "prof-22",
+      "name": "Виктор Морозов",
+      "headline": null,
+      "positions": [
+        {"org": "Озон", "title": "Data Engineer", "start": "2023-03-01", "end": null},
+        {"org": "Сбер", "title": "BI Developer", "start": "2020-09-01", "end": "2023-02-01"}
+      ],
+      "education": [
+        {"school": "НГУ", "degree": null, "start_year": 2015, "end_year": 2019}
+      ],
+      "boards": []
+    }
+  },
+  {
+    "id": "prof-23",
+    "text": "Hannah Abbott\nPrincipal Designer at Linear (Apr 2022 - Present)\nProduct Designer at Airbnb (Aug 2018 - Mar 2022)\nRISD, BFA Industrial Design (2014 - 2018)",
+    "gold": {
+      "id": "prof-23",
+      "name": "Hannah Abbott",
+      "headline": null,
+      "positions": [
+        {"org": "Linear", "title": "Principal Designer", "start": "2022-04-01", "end": null},
+        {"org": "Airbnb", "title": "Product Designer", "start": "2018-08-01", "end": "2022-03-01"}
+      ],
+      "education": [
+        {"school": "RISD", "degree": "BFA Industrial Design", "start_year": 2014, "end_year": 2018}
+      ],
+      "boards": []
+    }
+  },
+  {
+    "id": "prof-24",
+    "text": "Федор Громов\nОснователь и CEO RoboStack (январь 2024 — настоящее время)\nВедущий инженер в Kaspersky (июнь 2019 — декабрь 2023)\nМИФИ, 2014–2019",
+    "gold": {
+      "id": "prof-24",
+      "name": "Федор Громов",
+      "headline": null,
+      "positions": [
+        {"org": "RoboStack", "title": "CEO", "start": "2024-01-01", "end": null},
+        {"org": "Kaspersky", "title": "Ведущий инженер", "start": "2019-06-01", "end": "2023-12-01"}
+      ],
+      "education": [
+        {"school": "МИФИ", "degree": null, "start_year": 2014, "end_year": 2019}
+      ],
+      "boards": []
+    }
+  },
+  {
+    "id": "prof-25",
+    "text": "Grace Lin\nCTO at QuantumGrid (2023-01 - Present); previously Principal Architect at CloudNine (2018-03 - 2021-10).\nBoard member of OpenAI Ethics Board (2021-06 - 2024-06).",
+    "gold": {
+      "id": "prof-25",
+      "name": "Grace Lin",
+      "headline": "CTO at QuantumGrid",
+      "positions": [
+        {"org": "QuantumGrid", "title": "CTO", "start": "2023-01-01", "end": null},
+        {"org": "CloudNine", "title": "Principal Architect", "start": "2018-03-01", "end": "2021-10-01"}
+      ],
+      "education": [],
+      "boards": [
+        {"org": "OpenAI Ethics Board", "start": "2021-06-01", "end": "2024-06-01"}
+      ]
+    }
+  }
+]

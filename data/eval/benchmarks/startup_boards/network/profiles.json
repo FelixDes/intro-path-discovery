@@ -1,0 +1,203 @@
+[
+  {
+    "id": "alice-vance",
+    "name": "Alice Vance",
+    "headline": "VP Engineering at VectorCloud",
+    "positions": [
+      {"org": "VectorCloud", "title": "VP Engineering", "start": "2022-01-01", "end": null},
+      {"org": "CloudNine", "title": "Tech Lead", "start": "2018-01-01", "end": "2021-12-01"}
+    ],
+    "boards": [
+      {"org": "OpenAI Ethics Board", "start": "2021-01-01", "end": "2025-01-01"}
+    ],
+    "education": [
+      {"school": "Polytech Institute", "start_year": 2012, "end_year": 2016}
+    ]
+  },
+  {
+    "id": "boris-kovalev",
+    "name": "Boris Kovalev",
+    "headline": "Staff ML Engineer at NeuralForge",
+    "positions": [
+      {"org": "NeuralForge", "title": "Staff ML Engineer", "start": "2023-02-01", "end": null},
+      {"org": "DataPulse", "title": "Senior ML Engineer", "start": "2019-03-01", "end": "2022-12-01"}
+    ],
+    "publications": [
+      {"work_id": "doi:10.1000/sb-1", "title": "Efficient Graph Retrieval", "year": 2024}
+    ]
+  },
+  {
+    "id": "clara-novik",
+    "name": "Clara Novik",
+    "headline": "Product Manager at FinBridge",
+    "positions": [
+      {"org": "FinBridge", "title": "Product Manager", "start": "2021-06-01", "end": null},
+      {"org": "CloudNine", "title": "PM", "start": "2019-01-01", "end": "2020-06-01"}
+    ],
+    "education": [
+      {"school": "Polytech Institute", "start_year": 2015, "end_year": 2019}
+    ]
+  },
+  {
+    "id": "denis-orlov",
+    "name": "Denis Orlov",
+    "headline": "Angel Investor",
+    "positions": [
+      {"org": "SeedFund", "title": "Partner", "start": "2020-01-01", "end": null}
+    ],
+    "boards": [
+      {"org": "VectorCloud", "start": "2022-01-01", "end": null},
+      {"org": "FinBridge", "start": "2023-01-01", "end": null}
+    ]
+  },
+  {
+    "id": "elena-rostova",
+    "name": "Elena Rostova",
+    "headline": "Research Scientist at DeepLab",
+    "positions": [
+      {"org": "DeepLab", "title": "Research Scientist", "start": "2021-01-01", "end": null}
+    ],
+    "publications": [
+      {"work_id": "doi:10.1000/sb-2", "title": "Warm Intro Ranking", "year": 2025}
+    ],
+    "education": [
+      {"school": "Science Academy", "start_year": 2014, "end_year": 2018}
+    ]
+  },
+  {
+    "id": "fedor-gromov",
+    "name": "Fedor Gromov",
+    "headline": "Founder at RoboStack",
+    "positions": [
+      {"org": "RoboStack", "title": "CEO", "start": "2024-01-01", "end": null}
+    ]
+  },
+  {
+    "id": "grace-lin",
+    "name": "Grace Lin",
+    "headline": "CTO at QuantumGrid",
+    "positions": [
+      {"org": "QuantumGrid", "title": "CTO", "start": "2023-01-01", "end": null},
+      {"org": "CloudNine", "title": "Principal Architect", "start": "2018-03-01", "end": "2021-10-01"}
+    ],
+    "boards": [
+      {"org": "OpenAI Ethics Board", "start": "2021-06-01", "end": "2024-06-01"}
+    ]
+  },
+  {
+    "id": "henry-volkov",
+    "name": "Henry Volkov",
+    "headline": "ML Research Lead at NeuralForge",
+    "positions": [
+      {"org": "NeuralForge", "title": "ML Research Lead", "start": "2022-05-01", "end": null},
+      {"org": "DeepLab", "title": "ML Researcher", "start": "2019-01-01", "end": "2022-03-01"}
+    ],
+    "publications": [
+      {"work_id": "doi:10.1000/sb-1", "title": "Efficient Graph Retrieval", "year": 2024},
+      {"work_id": "doi:10.1000/sb-2", "title": "Warm Intro Ranking", "year": 2025}
+    ]
+  },
+  {
+    "id": "irina-belova",
+    "name": "Irina Belova",
+    "headline": "Head of AI at FinBridge",
+    "positions": [
+      {"org": "FinBridge", "title": "Head of AI", "start": "2021-09-01", "end": null},
+      {"org": "DataPulse", "title": "Lead Data Scientist", "start": "2019-06-01", "end": "2021-08-01"}
+    ]
+  },
+  {
+    "id": "jack-miller",
+    "name": "Jack Miller",
+    "headline": "Board Chair at QuantumGrid",
+    "positions": [
+      {"org": "QuantumGrid", "title": "Advisor", "start": "2024-01-01", "end": null}
+    ],
+    "boards": [
+      {"org": "VectorCloud", "start": "2022-06-01", "end": "2025-12-01"},
+      {"org": "QuantumGrid", "start": "2021-01-01", "end": null}
+    ]
+  },
+  {
+    "id": "kira-sokolova",
+    "name": "Kira Sokolova",
+    "headline": "VP Product at OrbitAI",
+    "positions": [
+      {"org": "OrbitAI", "title": "VP Product", "start": "2023-05-01", "end": null},
+      {"org": "FinBridge", "title": "Senior PM", "start": "2021-08-01", "end": "2023-04-01"}
+    ]
+  },
+  {
+    "id": "leo-taranov",
+    "name": "Leo Taranov",
+    "headline": "Founding Engineer at OrbitAI",
+    "positions": [
+      {"org": "OrbitAI", "title": "Founding Engineer", "start": "2023-01-01", "end": null},
+      {"org": "QuantumGrid", "title": "Senior Engineer", "start": "2021-01-01", "end": "2022-12-01"}
+    ],
+    "education": [
+      {"school": "Science Academy", "start_year": 2015, "end_year": 2019}
+    ]
+  },
+  {
+    "id": "maya-chen",
+    "name": "Maya Chen",
+    "headline": "CEO at BioScale",
+    "positions": [
+      {"org": "BioScale", "title": "CEO", "start": "2022-01-01", "end": null}
+    ],
+    "boards": [
+      {"org": "QuantumGrid", "start": "2022-01-01", "end": null}
+    ]
+  },
+  {
+    "id": "nikita-zaytsev",
+    "name": "Nikita Zaytsev",
+    "headline": "Principal Scientist at BioScale",
+    "positions": [
+      {"org": "BioScale", "title": "Principal Scientist", "start": "2023-01-01", "end": null},
+      {"org": "DeepLab", "title": "Senior Researcher", "start": "2021-02-01", "end": "2022-12-01"}
+    ],
+    "publications": [
+      {"work_id": "doi:10.1000/sb-3", "title": "Protein Graph Embeddings", "year": 2025}
+    ]
+  },
+  {
+    "id": "olga-krylova",
+    "name": "Olga Krylova",
+    "headline": "ML Engineer at BioScale",
+    "positions": [
+      {"org": "BioScale", "title": "ML Engineer", "start": "2024-02-01", "end": null}
+    ],
+    "publications": [
+      {"work_id": "doi:10.1000/sb-3", "title": "Protein Graph Embeddings", "year": 2025}
+    ],
+    "education": [
+      {"school": "Polytech Institute", "start_year": 2017, "end_year": 2021}
+    ]
+  },
+  {
+    "id": "paul-kim",
+    "name": "Paul Kim",
+    "headline": "Head of Infra at CloudNine",
+    "positions": [
+      {"org": "CloudNine", "title": "Head of Infra", "start": "2018-01-01", "end": null}
+    ]
+  },
+  {
+    "id": "quinn-reid",
+    "name": "Quinn Reid",
+    "headline": "CFO at SeedFund",
+    "positions": [
+      {"org": "SeedFund", "title": "CFO", "start": "2021-01-01", "end": null}
+    ]
+  },
+  {
+    "id": "solo-island",
+    "name": "Solo Island",
+    "headline": "Independent Consultant",
+    "positions": [
+      {"org": "Island Advisory", "title": "Consultant", "start": "2023-01-01", "end": null}
+    ]
+  }
+]

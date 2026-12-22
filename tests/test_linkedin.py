@@ -29,7 +29,12 @@ c2,,Me,https://www.linkedin.com/in/me,Sam,https://www.linkedin.com/in/sam-lee,20
 def test_profile_id_normalizes_url():
     assert profile_id("https://www.linkedin.com/in/") == ""
     assert profile_id("not a URL") == ""
+    assert profile_id("foo") == ""
+    assert profile_id("evil.com/in/foo") == ""
     assert profile_id("https://www.linkedin.com/in/Jane-Doe-1a2b/") == "jane-doe-1a2b"
+    assert profile_id("https://www.linkedin.com/in/jane-doe/en") == "jane-doe"
+    assert profile_id("www.linkedin.com/in/jane-doe/ru/") == "jane-doe"
+    assert profile_id("https://www.linkedin.com/in/%D0%B8%D0%B2%D0%B0%D0%BD/") == "иван"
 
 
 def test_parse_connections_skips_notes_and_bad_rows():
@@ -93,3 +98,24 @@ def test_one_conversation_uses_contacts_to_disambiguate_owner():
     assert parse_messages(pair, date(2026, 12, 7)) == []
     result = parse_messages(pair, date(2026, 12, 7), {"jane-doe-1a2b"})
     assert [edge.b for edge in result] == ["jane-doe-1a2b"]
+
+
+def test_parse_connections_handles_multiline_quoted_preamble():
+    data = (
+        '"Notes:\nFirst line\nSecond line"\n\n'
+        "First Name,Last Name,URL\n"
+        "Jane,Doe,https://www.linkedin.com/in/jane-doe\n"
+    )
+    people, _ = parse_connections(data)
+    assert [p.id for p in people] == ["jane-doe"]
+
+
+def test_parse_messages_skips_reserved_counterpart_ids():
+    data = (
+        "CONVERSATION ID,SENDER PROFILE URL,RECIPIENT PROFILE URLS,DATE\n"
+        "c1,https://www.linkedin.com/in/owner,https://www.linkedin.com/in/me,2026-01-01\n"
+        "c2,https://www.linkedin.com/in/owner,https://www.linkedin.com/in/target:company,2026-01-01\n"
+        "c3,https://www.linkedin.com/in/owner,https://www.linkedin.com/in/alice,2026-01-01\n"
+    )
+    edges = parse_messages(data, date(2026, 12, 7), {"alice"})
+    assert [e.b for e in edges] == ["alice"]

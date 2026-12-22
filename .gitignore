@@ -38,11 +38,37 @@ data/eval/*
 !data/eval/README.md
 !data/eval/scenarios.json
 !data/eval/results.json
+!data/eval/benchmarks_results.json
 !data/eval/network/
 data/eval/network/*
 !data/eval/network/Connections.csv
 !data/eval/network/messages.csv
 !data/eval/network/profiles.json
+!data/eval/benchmarks/
+data/eval/benchmarks/*
+!data/eval/benchmarks/startup_boards/
+data/eval/benchmarks/startup_boards/*
+!data/eval/benchmarks/startup_boards/scenarios.json
+!data/eval/benchmarks/startup_boards/network/
+data/eval/benchmarks/startup_boards/network/*
+!data/eval/benchmarks/startup_boards/network/Connections.csv
+!data/eval/benchmarks/startup_boards/network/messages.csv
+!data/eval/benchmarks/startup_boards/network/profiles.json
+!data/eval/benchmarks/bilingual_aliases/
+data/eval/benchmarks/bilingual_aliases/*
+!data/eval/benchmarks/bilingual_aliases/scenarios.json
+!data/eval/benchmarks/bilingual_aliases/network/
+data/eval/benchmarks/bilingual_aliases/network/*
+!data/eval/benchmarks/bilingual_aliases/network/Connections.csv
+!data/eval/benchmarks/bilingual_aliases/network/messages.csv
+!data/eval/benchmarks/bilingual_aliases/network/profiles.json
+!data/eval/llm/
+data/eval/llm/*
+!data/eval/llm/profiles.json
+!data/eval/llm/org_pairs.json
+!data/eval/llm/queries.json
+!data/eval/llm/baseline_results.json
+!data/eval/llm/results.json
 !data/README.md
 
 # Slidev

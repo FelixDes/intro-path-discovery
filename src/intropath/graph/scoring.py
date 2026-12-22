@@ -2,7 +2,7 @@
 
 A signal weight reads as "the probability that this evidence alone means the two people
 know each other well enough for an introduction". The numbers below are starting
-heuristics: they are meant to be fitted on the validation set, not trusted as is.
+heuristics calibrated manually on synthetic validation sets.
 """
 
 from __future__ import annotations

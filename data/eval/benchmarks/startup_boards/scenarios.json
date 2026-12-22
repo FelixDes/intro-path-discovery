@@ -1,0 +1,114 @@
+{
+  "version": "cp3-startup-boards-v1",
+  "as_of": "2026-12-07",
+  "network": "network",
+  "offers": {
+    "me": {
+      "alice-vance": 2,
+      "boris-kovalev": 2,
+      "clara-novik": 1,
+      "denis-orlov": 1,
+      "elena-rostova": 2,
+      "fedor-gromov": 1
+    },
+    "alice-vance": {
+      "grace-lin": 2,
+      "paul-kim": 2,
+      "clara-novik": 1
+    },
+    "boris-kovalev": {
+      "henry-volkov": 2,
+      "irina-belova": 2
+    },
+    "clara-novik": {
+      "irina-belova": 1,
+      "kira-sokolova": 1,
+      "grace-lin": 1
+    },
+    "denis-orlov": {
+      "jack-miller": 2,
+      "quinn-reid": 2,
+      "alice-vance": 1
+    },
+    "elena-rostova": {
+      "henry-volkov": 2,
+      "nikita-zaytsev": 2,
+      "leo-taranov": 1
+    },
+    "grace-lin": {
+      "leo-taranov": 2,
+      "maya-chen": 1,
+      "paul-kim": 1
+    },
+    "henry-volkov": {
+      "nikita-zaytsev": 2
+    },
+    "irina-belova": {
+      "kira-sokolova": 2
+    },
+    "jack-miller": {
+      "maya-chen": 2,
+      "grace-lin": 2
+    },
+    "nikita-zaytsev": {
+      "olga-krylova": 2
+    }
+  },
+  "company_access": {
+    "QuantumGrid": {
+      "grace-lin": 2,
+      "jack-miller": 2,
+      "leo-taranov": 1
+    },
+    "NeuralForge": {
+      "boris-kovalev": 2,
+      "henry-volkov": 2
+    },
+    "OrbitAI": {
+      "kira-sokolova": 2,
+      "leo-taranov": 2
+    },
+    "BioScale": {
+      "maya-chen": 2,
+      "nikita-zaytsev": 2,
+      "olga-krylova": 1
+    },
+    "CloudNine": {
+      "paul-kim": 2,
+      "alice-vance": 1
+    },
+    "DeepLab": {
+      "elena-rostova": 2,
+      "henry-volkov": 1
+    },
+    "Island Advisory": {
+      "solo-island": 2
+    },
+    "GhostCorp": {}
+  },
+  "people": [
+    "grace-lin",
+    "henry-volkov",
+    "irina-belova",
+    "jack-miller",
+    "kira-sokolova",
+    "leo-taranov",
+    "maya-chen",
+    "nikita-zaytsev",
+    "olga-krylova",
+    "paul-kim",
+    "quinn-reid",
+    "solo-island",
+    "unknown-person"
+  ],
+  "companies": [
+    "QuantumGrid",
+    "NeuralForge",
+    "OrbitAI",
+    "BioScale",
+    "CloudNine",
+    "DeepLab",
+    "Island Advisory",
+    "GhostCorp"
+  ]
+}

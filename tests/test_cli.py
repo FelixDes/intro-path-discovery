@@ -24,3 +24,31 @@ def test_cli_invalid_export_has_error_without_row_data(tmp_path, capsys):
     error = capsys.readouterr().err
     assert exc.value.code == 2 and "URL" in error
     assert "Private" not in error and "Traceback" not in error
+
+
+def test_cli_company_role_and_current_only(capsys):
+    main(
+        [
+            "paths",
+            "--export",
+            "data/sample",
+            "--profiles",
+            "data/sample/profiles.json",
+            "--company",
+            "Acme",
+            "--current-only",
+            "--role",
+            "ML",
+        ]
+    )
+    output = capsys.readouterr().out
+    assert "Ivan Petrov" in output
+    assert "Anna Smirnova -> Acme" not in output
+
+
+def test_cli_extract_rejects_reserved_id(tmp_path):
+    profile = tmp_path / "p.txt"
+    profile.write_text("Jane Doe at Acme")
+    with pytest.raises(SystemExit) as exc:
+        main(["extract", str(profile), "--id", "target:company"])
+    assert exc.value.code == 2

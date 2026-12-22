@@ -33,7 +33,7 @@ class StructuredLLM(Protocol):
 class LLMClient:
     def __init__(self, settings: Settings) -> None:
         if not settings.llm_model:
-            raise LLMError("LLM is not configured: set INTROPATH_LLM_MODEL (see .env.example)")
+            raise LLMError("LLM не настроена: задайте INTROPATH_LLM_MODEL (см. .env.example)")
         self.model = settings.llm_model
         self._client = OpenAI(
             base_url=settings.llm_base_url,
@@ -55,18 +55,24 @@ class LLMClient:
             {"role": "user", "content": user},
         ]
         for attempt in range(2):
-            text = self._complete(messages, task=task)
+            text, latency, usage = self._complete(messages, task=task, attempt=attempt + 1)
             try:
-                return schema.model_validate_json(_strip_code_fence(text))
+                parsed = schema.model_validate_json(_strip_code_fence(text))
             except ValidationError as err:
                 log.warning("%s: invalid JSON from LLM (attempt %d)", task, attempt + 1)
+                self._trace(task, latency, usage, status="validation_error", attempt=attempt + 1)
                 messages += [
                     {"role": "assistant", "content": text},
                     {"role": "user", "content": f"Invalid JSON: {err}. Send the fixed JSON."},
                 ]
-        raise LLMError(f"{task}: LLM did not return valid JSON")
+                continue
+            self._trace(task, latency, usage, status="ok", attempt=attempt + 1)
+            return parsed
+        raise LLMError(f"{task}: LLM не вернула корректный JSON")
 
-    def _complete(self, messages: list[dict[str, str]], *, task: str) -> str:
+    def _complete(
+        self, messages: list[dict[str, str]], *, task: str, attempt: int = 1
+    ) -> tuple[str, float, dict | None]:
         started = time.perf_counter()
         try:
             response = self._client.chat.completions.create(
@@ -75,28 +81,37 @@ class LLMClient:
                 response_format={"type": "json_object"},
             )
         except OpenAIError as err:
+            latency = time.perf_counter() - started
+            log.warning("llm error task=%s model=%s attempt=%d", task, self.model, attempt)
+            self._trace(task, latency, None, status="error", attempt=attempt)
             raise LLMError(f"{task}: ошибка соединения или ответа провайдера") from err
         latency = time.perf_counter() - started
         if not response.choices:
+            log.warning("llm empty choices task=%s model=%s attempt=%d", task, self.model, attempt)
+            self._trace(task, latency, None, status="error", attempt=attempt)
             raise LLMError(f"{task}: провайдер вернул пустой список ответов")
         text = response.choices[0].message.content or ""
         usage = response.usage
+        usage_dict = usage.model_dump() if usage else None
         log.info(
-            "llm task=%s model=%s latency=%.2fs prompt_tokens=%s completion_tokens=%s",
+            "llm task=%s model=%s attempt=%d latency=%.2fs prompt_tokens=%s completion_tokens=%s",
             task,
             self.model,
+            attempt,
             latency,
             usage.prompt_tokens if usage else None,
             usage.completion_tokens if usage else None,
         )
-        self._trace(task, latency, usage.model_dump() if usage else None)
-        return text
+        return text, latency, usage_dict
 
     def _trace(
         self,
         task: str,
         latency: float,
         usage: dict | None,
+        *,
+        status: str = "ok",
+        attempt: int = 1,
     ) -> None:
         if self._trace_file is None:
             return
@@ -104,12 +119,17 @@ class LLMClient:
             "ts": datetime.now(UTC).isoformat(),
             "task": task,
             "model": self.model,
+            "status": status,
+            "attempt": attempt,
             "latency_s": round(latency, 3),
             "usage": usage,
         }
-        self._trace_file.parent.mkdir(parents=True, exist_ok=True)
-        with self._trace_file.open("a", encoding="utf-8") as f:
-            f.write(json.dumps(record, ensure_ascii=False) + "\n")
+        try:
+            self._trace_file.parent.mkdir(parents=True, exist_ok=True)
+            with self._trace_file.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(record, ensure_ascii=False) + "\n")
+        except OSError as err:
+            log.warning("llm trace write failed path=%s err=%s", self._trace_file, err)
 
 
 def _strip_code_fence(text: str) -> str:

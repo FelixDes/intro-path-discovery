@@ -4,9 +4,8 @@ from __future__ import annotations
 
 import itertools
 import logging
-import math
 from collections import defaultdict
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Mapping
 from datetime import date
 
 import networkx as nx
@@ -21,9 +20,11 @@ from intropath.models import (
     Position,
     Signal,
 )
-from intropath.resolve.orgs import normalize_org
+from intropath.resolve.orgs import canonical_org
 
 log = logging.getLogger(__name__)
+
+MAX_GROUP_SIZE = 300
 
 
 def add_signal(graph: nx.Graph, edge: Edge) -> None:
@@ -32,15 +33,13 @@ def add_signal(graph: nx.Graph, edge: Edge) -> None:
     data = graph.edges[edge.a, edge.b]
     data["signals"].append(edge.signal)
     data["strength"] = scoring.combine(data["signals"])
-    # Path strength is the product of edge strengths, so the strongest path is the
-    # shortest one under cost = -log(strength).
-    data["cost"] = -math.log(max(data["strength"], 1e-9))
 
 
 def build_graph(
     people: Iterable[Person],
     edges: Iterable[Edge],
     as_of: date,
+    org_aliases: Mapping[str, str] | None = None,
 ) -> nx.Graph:
     people = list(people)
     graph = nx.Graph()
@@ -56,12 +55,18 @@ def build_graph(
 
     for edge in itertools.chain(
         edges,
-        colleague_edges(people, as_of),
-        classmate_edges(people),
-        board_edges(people, as_of),
+        colleague_edges(people, as_of, org_aliases=org_aliases),
+        classmate_edges(people, org_aliases=org_aliases),
+        board_edges(people, as_of, org_aliases=org_aliases),
         coauthor_edges(people),
     ):
         add_signal(graph, edge)
+
+    # Ensure message-only contacts have a minimal Person record for UI pickers.
+    for node, attrs in graph.nodes(data=True):
+        if node != ME and attrs.get("person") is None:
+            attrs["person"] = Person(id=node, name=node)
+            attrs.setdefault("label", node)
 
     log.info(
         "graph built: %d nodes, %d edges",
@@ -78,19 +83,33 @@ def overlap_months(p: Position, q: Position, as_of: date) -> int | None:
         return None if p.is_current and q.is_current else 0
     start = max(p.start, q.start)
     end = min(p.end or as_of, q.end or as_of)
-    return max(0, (end.year - start.year) * 12 + end.month - start.month)
+    if start > end:
+        return 0
+    months = (end.year - start.year) * 12 + end.month - start.month
+    if months > 0:
+        return months
+    return 1 if start < end else 0
 
 
-def colleague_edges(people: list[Person], as_of: date) -> Iterator[Edge]:
+def colleague_edges(
+    people: list[Person],
+    as_of: date,
+    org_aliases: Mapping[str, str] | None = None,
+) -> Iterator[Edge]:
     by_org: dict[str, list[tuple[Person, Position]]] = defaultdict(list)
     for person in people:
         for pos in person.positions:
-            if key := normalize_org(pos.org):
+            if key := canonical_org(pos.org, org_aliases):
                 by_org[key].append((person, pos))
 
     # One signal per pair and organization, even if someone held several positions there.
     best: dict[tuple[str, str, str], Signal] = {}
     for key, staff in by_org.items():
+        if len(staff) > MAX_GROUP_SIZE:
+            log.warning(
+                "skipping oversized group key=%s size=%d (>%d)", key, len(staff), MAX_GROUP_SIZE
+            )
+            continue
         for (a, pa), (b, pb) in itertools.combinations(staff, 2):
             months = overlap_months(pa, pb, as_of)
             if a.id == b.id or months == 0:
@@ -104,23 +123,43 @@ def colleague_edges(people: list[Person], as_of: date) -> Iterator[Edge]:
         yield Edge(a=a_id, b=b_id, signal=signal)
 
 
-def classmate_edges(people: list[Person]) -> Iterator[Edge]:
+def classmate_edges(
+    people: list[Person],
+    org_aliases: Mapping[str, str] | None = None,
+) -> Iterator[Edge]:
     by_school: dict[str, list[tuple[Person, Education]]] = defaultdict(list)
     for person in people:
         for edu in person.education:
-            if edu.start_year and edu.end_year and normalize_org(edu.school):
-                by_school[normalize_org(edu.school)].append((person, edu))
+            if edu.start_year and edu.end_year and (key := canonical_org(edu.school, org_aliases)):
+                by_school[key].append((person, edu))
 
-    for students in by_school.values():
+    best: dict[tuple[str, str, str], Signal] = {}
+    for school_key, students in by_school.items():
+        if len(students) > MAX_GROUP_SIZE:
+            log.warning(
+                "skipping oversized group key=%s size=%d (>%d)",
+                school_key,
+                len(students),
+                MAX_GROUP_SIZE,
+            )
+            continue
         for (a, ea), (b, eb) in itertools.combinations(students, 2):
             years = min(ea.end_year, eb.end_year) - max(ea.start_year, eb.start_year)
-            if a.id != b.id and years > 0:
-                yield Edge(a=a.id, b=b.id, signal=scoring.shared_school(ea.school, years))
+            if a.id == b.id or years <= 0:
+                continue
+            signal = scoring.shared_school(ea.school, years)
+            pair = (*sorted((a.id, b.id)), school_key)
+            if pair not in best or signal.weight > best[pair].weight:
+                best[pair] = signal
+
+    for (a_id, b_id, _), signal in best.items():
+        yield Edge(a=a_id, b=b_id, signal=signal)
 
 
 def board_edges(
     people: list[Person],
     as_of: date,
+    org_aliases: Mapping[str, str] | None = None,
 ) -> Iterator[Edge]:
     """Link people with overlapping board memberships."""
 
@@ -128,7 +167,7 @@ def board_edges(
 
     for person in people:
         for board in person.boards:
-            key = normalize_org(board.org)
+            key = canonical_org(board.org, org_aliases)
 
             # Do not infer overlap without start dates.
             if key and board.start is not None:
@@ -137,6 +176,14 @@ def board_edges(
     best: dict[tuple[str, str, str], Signal] = {}
 
     for org_key, memberships in by_org.items():
+        if len(memberships) > MAX_GROUP_SIZE:
+            log.warning(
+                "skipping oversized group key=%s size=%d (>%d)",
+                org_key,
+                len(memberships),
+                MAX_GROUP_SIZE,
+            )
+            continue
         for (a, ba), (b, bb) in itertools.combinations(memberships, 2):
             if a.id == b.id:
                 continue
@@ -201,6 +248,14 @@ def coauthor_edges(
     unique: dict[tuple[str, str, str], Signal] = {}
 
     for work_key, authors in by_work.items():
+        if len(authors) > MAX_GROUP_SIZE:
+            log.warning(
+                "skipping oversized group key=%s size=%d (>%d)",
+                work_key,
+                len(authors),
+                MAX_GROUP_SIZE,
+            )
+            continue
         for (a, pa), (b, pb) in itertools.combinations(authors, 2):
             if a.id == b.id:
                 continue

@@ -63,8 +63,6 @@ class Person(BaseModel):
 class SignalType(StrEnum):
     CONNECTION = "connection"  # 1st-degree LinkedIn connection
     MESSAGES = "messages"  # LinkedIn messages exchanged
-    RECOMMENDATION = "recommendation"
-    ENDORSEMENT = "endorsement"
     SHARED_EMPLOYER = "shared_employer"
     SHARED_SCHOOL = "shared_school"
     SHARED_BOARD = "shared_board"

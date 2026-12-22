@@ -9,6 +9,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+from pydantic import ValidationError
+
 from intropath.models import Publication
 
 API_ROOT = "https://api.openalex.org"
@@ -96,8 +98,11 @@ def fetch_author_works(
         api_key,
     )
 
-    canonical_id = normalize_author_id(str(author["id"]))
-    author_name = str(author["display_name"])
+    try:
+        canonical_id = normalize_author_id(str(author["id"]))
+        author_name = str(author["display_name"])
+    except (KeyError, TypeError, ValueError) as exc:
+        raise OpenAlexError("Неожиданный формат ответа OpenAlex.") from exc
 
     response = _get_json(
         "works",
@@ -111,25 +116,30 @@ def fetch_author_works(
     )
 
     publications = []
+    results = response.get("results", [])
+    if not isinstance(results, list):
+        raise OpenAlexError("Неожиданный формат ответа OpenAlex.")
 
-    for item in response.get("results", []):
-        if not item.get("id"):
-            continue
+    try:
+        for item in results:
+            if not isinstance(item, dict) or not item.get("id") or not item.get("display_name"):
+                continue
 
-        if not item.get("display_name"):
-            continue
+            publication = Publication(
+                work_id=item["id"],
+                title=item["display_name"],
+                year=item.get("publication_year"),
+                doi=item.get("doi"),
+                source="openalex",
+            )
 
-        publication = Publication(
-            work_id=item["id"],
-            title=item["display_name"],
-            year=item.get("publication_year"),
-            doi=item.get("doi"),
-            source="openalex",
-        )
+            publications.append(publication)
 
-        publications.append(publication)
-
-    total = int(response.get("meta", {}).get("count", len(publications)))
+        meta = response.get("meta")
+        raw_count = meta.get("count") if isinstance(meta, dict) else None
+        total = int(raw_count) if raw_count is not None else len(publications)
+    except (TypeError, ValueError, ValidationError) as exc:
+        raise OpenAlexError("Неожиданный формат ответа OpenAlex.") from exc
 
     return AuthorWorks(
         author_id=canonical_id,
